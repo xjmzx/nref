@@ -1,6 +1,6 @@
 // The kinds the n-suite itself puts on the wire, so the reference can mark
 // them and show whether the public registry knows each one. Mirrors
-// ndisc/SUITE.md: the wire-contract table, the media and messaging paragraphs
+// ndisc/SUITE.md: the wire-contract table, the media, profile and messaging paragraphs
 // under it and the remote-signer section. That document is the authority; update this
 // list when it changes.
 
@@ -22,6 +22,8 @@ export const SUITE_KINDS: Record<number, SuiteUse> = {
   // Media, beside the spine (Blossom).
   10063: { role: "Blossom server list (BUD-03)", apps: "ndisc publishes" },
   24242: { role: "Blossom upload authorization — HTTP header, never sent to a relay", apps: "ndisc" },
+  // Profiles, outside the spine.
+  0: { role: "profile (NIP-01)", apps: "nid publishes" },
   // Messaging, outside the spine.
   1059: { role: "NIP-17 gift wrap", apps: "nchat" },
   13: { role: "NIP-17 seal", apps: "nchat" },
