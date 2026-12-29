@@ -7,6 +7,7 @@ sha: 91e16cf1
 release: ndisc v0.1.4-beta.2
 apps: [ndisc, glmps, nview]
 kinds: [31237]
+after: [release.v2/09-genre-restructure]
 sources:
   - ndisc/CHANGELOG.md
 ---

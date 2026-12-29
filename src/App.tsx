@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { ArrowLeft, BookOpen, Download, FolderOpen, Hash, History, RefreshCw } from "lucide-react";
+import { ArrowLeft, BookOpen, Download, FolderOpen, GitBranch, Hash, History, RefreshCw } from "lucide-react";
 import { getVersion } from "@tauri-apps/api/app";
 import { cn } from "./lib/cn";
 import { build, githubBase } from "./lib/data";
@@ -11,13 +11,14 @@ import HistoryView from "./HistoryView";
 import { NOTES } from "./lib/history";
 import { VersionChip } from "./components/VersionChip";
 
-// nref has three sections. Two read git checkouts: Kinds (registry-of-kinds'
+// nref has four sections. Two read git checkouts: Kinds (registry-of-kinds'
 // schema.yaml merged with the NIPs README table) and NIPs (the NN.md files,
-// rendered). The third, History, is the decision notes bundled from history/.
+// rendered). History is the decision notes bundled from history/, and Tree draws
+// the same notes as a branching timeline.
 // They cross-link, so a shared back-stack lives here.
 
-type Section = "kinds" | "nips" | "history";
-const SECTIONS: readonly Section[] = ["kinds", "nips", "history"];
+type Section = "tree" | "kinds" | "nips" | "history";
+const SECTIONS: readonly Section[] = ["tree", "kinds", "nips", "history"];
 const THEMES = ["mono", "fizx", "upleb"] as const;
 type Theme = (typeof THEMES)[number];
 
@@ -105,7 +106,7 @@ export default function App() {
     }
   };
 
-  // Cross-section jumps push where you were; plain list clicks don't, or the
+  // Cross-section jumps and cause links push where you were; plain list clicks don't, or the
   // back button would replay every row you arrowed past.
   const here = (): Loc => ({ section, kind, nip, anchor, note });
   const jumpToNip = (id: string, a?: string) => {
@@ -121,7 +122,7 @@ export default function App() {
   };
   const jumpToNote = (id: string) => {
     setBack((b) => [...b.slice(-49), here()]);
-    setSection("history");
+    setSection(section === "tree" ? "tree" : "history");
     setNote(id);
   };
   const goBack = useCallback(() => {
@@ -147,8 +148,8 @@ export default function App() {
       } else if (e.key === "ArrowLeft" && e.altKey) {
         e.preventDefault();
         goBack();
-      } else if (!typing && !e.ctrlKey && !e.metaKey && !e.altKey && ["1", "2", "3"].includes(e.key)) {
-        setSection(SECTIONS[Number(e.key) - 1]);
+      } else if (!typing && !e.ctrlKey && !e.metaKey && !e.altKey && ["0", "1", "2", "3"].includes(e.key)) {
+        setSection(SECTIONS[Number(e.key)]);
       }
     };
     window.addEventListener("keydown", onKey);
@@ -214,6 +215,7 @@ export default function App() {
           <div className="flex rounded-md bg-surface p-0.5">
             {(
               [
+                ["tree", GitBranch, "Tree — how one change led to another  (0)"],
                 ["kinds", Hash, "Kinds — the event kind registry  (1)"],
                 ["nips", BookOpen, "NIPs — read the specs  (2)"],
                 ["history", History, "History — what changed in the suite, and why  (3)"],
@@ -229,7 +231,7 @@ export default function App() {
                 )}
               >
                 <Icon size={14} />
-                <span className="hidden md:inline">{s === "kinds" ? "Kinds" : s === "nips" ? "NIPs" : "History"}</span>
+                <span className="hidden md:inline">{s === "tree" ? "Tree" : s === "kinds" ? "Kinds" : s === "nips" ? "NIPs" : "History"}</span>
               </button>
             ))}
           </div>
@@ -251,11 +253,13 @@ export default function App() {
           setQuery={setKindQuery}
           searchRef={searchRef}
         />
-      ) : section === "history" ? (
+      ) : section === "history" || section === "tree" ? (
         <HistoryView
           data={data}
+          tree={section === "tree"}
           selected={note}
           onSelect={setNote}
+          onNote={jumpToNote}
           onKind={jumpToKind}
           onNip={jumpToNip}
           query={noteQuery}

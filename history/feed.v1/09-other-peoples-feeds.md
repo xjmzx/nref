@@ -5,6 +5,7 @@ topic: feed.v1
 change: direction
 apps: [ndisc, nplay, nview, glmps]
 kinds: [31239, 31237]
+after: [feed.v1/05-nplay, feed.v1/03-who-can-post]
 sources:
   - ndisc/schema/feed.v1.json
   - ndisc/SUITE.md

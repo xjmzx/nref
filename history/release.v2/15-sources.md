@@ -7,6 +7,7 @@ sha: b2e25248
 release: ndisc v0.19.0
 apps: [ndisc, glmps, nview]
 kinds: [31237]
+after: [release.v2/08-tracks]
 sources:
   - ndisc/docs/multi-source-design-2026-12-09.md
   - ndisc/CHANGELOG.md

@@ -6,6 +6,7 @@ change: defaults
 release: ndisc v0.6.0
 apps: [ndisc, nplay, ntree, nsmpl, nview, glmps, nping]
 kinds: [31237, 31238, 31239]
+after: [relays/08-public-relays-dropped]
 sources:
   - ndisc/CHANGELOG.md
   - ntree/CHANGELOG.md

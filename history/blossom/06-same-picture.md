@@ -6,6 +6,7 @@ change: additive
 release: ndisc v0.6.20
 apps: [ndisc]
 kinds: [31237]
+after: [blossom/01-covers]
 sources:
   - ndisc/CHANGELOG.md
 ---

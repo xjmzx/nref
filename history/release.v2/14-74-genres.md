@@ -7,6 +7,7 @@ sha: 1c3169bb
 release: ndisc v0.6.7
 apps: [ndisc, glmps, nview]
 kinds: [31237]
+after: [release.v2/13-five-genres]
 sources:
   - ndisc/schema/genre-round-2026-11b-notes.md
   - ndisc/CHANGELOG.md

@@ -6,6 +6,7 @@ change: storage
 release: ndisc v0.7.4
 apps: [ndisc]
 kinds: [31239, 24242]
+after: [blossom/01-covers, feed.v1/04-frozen]
 sources:
   - ndisc/CHANGELOG.md
   - ndisc/docs/backlog.md

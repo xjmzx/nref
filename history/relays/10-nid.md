@@ -5,6 +5,7 @@ topic: relays
 change: direction
 apps: [nid]
 kinds: [0]
+after: [relays/05-shared-hub]
 sources:
   - ndisc/SUITE.md
 ---

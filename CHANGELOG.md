@@ -3,6 +3,20 @@
 No wire contract: nref reads the public NIPs and kind registry and publishes
 nothing.
 
+## Unreleased
+
+- **History covers all four contracts**: `labels.v1`, the list of record labels
+  behind kind 31238 (7 notes), and `clip.v1`, audio clips, kind 1063 (6). It also
+  covers data portability, up to nplay's `.ndj` tracklists (6).
+- **Each change links to its cause.** A note shows what it grew out of and what
+  it led to.
+- **Tree section** (`0`): the changes as a branching timeline, from the first frozen
+  contract to today. Pick one to light the way back to where it began. Zoom from
+  the whole tree to readable titles, fill the screen (`f`), and colour it by thread
+  or by groups of apps that share data.
+- Corrected: the 11 published audio clips came from the sample web page, not from
+  ntree or nsmpl.
+
 ## 0.2.0 — 2026-12-29
 
 - **History section** (`3`): what changed in the suite's use of Nostr, and why.

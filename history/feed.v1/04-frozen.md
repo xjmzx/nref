@@ -7,6 +7,7 @@ sha: 077fe7a6
 release: ndisc v0.1.4-beta.2
 apps: [ndisc, glmps, nview]
 kinds: [31239, 30000, 4550, 5]
+after: [feed.v1/01-own-kind]
 sources:
   - ndisc/schema/feed.v1.json
   - ndisc/CHANGELOG.md

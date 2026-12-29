@@ -5,6 +5,7 @@ topic: relays
 change: direction
 apps: [ndisc, nplay, ntree, nsmpl, nview, glmps]
 kinds: [31237, 10002]
+after: [relays/01-own-relay]
 sources:
   - ndisc/SUITE.md
 ---

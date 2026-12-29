@@ -23,6 +23,8 @@ export interface Note {
   release?: string;
   apps: string[];
   kinds: string[];
+  /** Ids of the notes this one grew out of. Empty for a starting point. */
+  after: string[];
   /** "<repo>/<path>" under github.com/xjmzx, on main. */
   sources: string[];
   body: string;
@@ -43,6 +45,7 @@ function parse(path: string, raw: string): Note {
     id: path.replace(/^\/history\//, "").replace(/\.md$/, ""),
     apps: f.apps ?? [],
     kinds: f.kinds ?? [],
+    after: f.after ?? [],
     sources: f.sources ?? [],
     body,
     search: [f.title, f.date, f.topic, f.version, f.change, f.sha, f.release, ...(f.apps ?? []), ...(f.kinds ?? []), body]
@@ -57,5 +60,8 @@ export const NOTES: Note[] = Object.entries(files)
   .sort((a, b) => b.date.localeCompare(a.date) || b.id.localeCompare(a.id));
 
 export const NOTE_BY_ID = new Map(NOTES.map((n) => [n.id, n]));
+
+/** The notes that grew out of this one, oldest first. */
+export const ledTo = (id: string) => NOTES.filter((n) => n.after.includes(id)).reverse();
 
 export const sourceUrl = (s: string) => `https://github.com/xjmzx/${s.replace("/", "/blob/main/")}`;

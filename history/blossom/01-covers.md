@@ -6,6 +6,7 @@ change: storage
 release: ndisc v0.5.0
 apps: [ndisc, glmps, nview]
 kinds: [31237]
+after: [release.v2/01-first-contract]
 sources:
   - ndisc/CHANGELOG.md
   - ndisc/SUITE.md

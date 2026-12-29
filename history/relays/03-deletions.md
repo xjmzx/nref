@@ -6,6 +6,7 @@ change: fix
 release: ndisc v0.1.4-beta.8
 apps: [ndisc]
 kinds: [5, 31237]
+after: [release.v2/01-first-contract, relays/01-own-relay]
 sources:
   - ndisc/CHANGELOG.md
   - ndisc/SUITE.md

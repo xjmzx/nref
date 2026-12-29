@@ -6,6 +6,7 @@ change: defaults
 release: ndisc v0.4.0
 apps: [ndisc, nplay, ntree, nsmpl, nview, glmps]
 kinds: [31237, 31238, 31239]
+after: [relays/01-own-relay]
 sources:
   - ndisc/CHANGELOG.md
   - nplay/CHANGELOG.md

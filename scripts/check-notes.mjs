@@ -41,6 +41,8 @@ for (const f of files) {
   });
 }
 
+const dates = new Map(); // note id -> date
+const causes = []; // [file, id, ids it grew out of]
 const notes = args.length ? [] : files.filter((f) => /^history\/.+\.md$/.test(f) && existsSync(f));
 for (const f of notes) {
   const m = readFileSync(f, "utf8").match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/);
@@ -56,11 +58,21 @@ for (const f of notes) {
     continue;
   }
   for (const k of ["title", "date", "topic", "change"]) if (typeof d[k] !== "string") problems.push(`${f}: ${k} is missing`);
-  for (const k of ["apps", "kinds", "sources"]) if (!Array.isArray(d[k])) problems.push(`${f}: ${k} must be a list`);
+  for (const k of ["apps", "kinds", "after", "sources"]) if (!Array.isArray(d[k])) problems.push(`${f}: ${k} must be a list`);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(d.date ?? "")) problems.push(`${f}: date must be YYYY-MM-DD`);
+  const id = f.replace(/^history\//, "").replace(/\.md$/, "");
+  dates.set(id, d.date);
+  if (Array.isArray(d.after)) causes.push([f, id, d.after]);
   if (!/^## Why/m.test(m[2])) problems.push(`${f}: no "## Why" section`);
   if (/\b(?=[0-9a-f]*\d)(?=[0-9a-f]*[a-f])[0-9a-f]{7,40}\b/.test(m[2])) problems.push(`${f}: looks like a commit hash; name the release instead`);
 }
+
+// A cause must be another note, and can't come after its effect.
+for (const [f, id, after] of causes)
+  for (const c of after) {
+    if (c === id || !dates.has(c)) problems.push(`${f}: grew out of "${c}", which isn't another note`);
+    else if (dates.get(c) > dates.get(id)) problems.push(`${f}: grew out of "${c}", which is later`);
+  }
 
 if (problems.length) {
   console.error(problems.join("\n"));

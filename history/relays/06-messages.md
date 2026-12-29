@@ -5,6 +5,7 @@ topic: relays
 change: direction
 apps: [nchat]
 kinds: [1059]
+after: [relays/05-shared-hub]
 sources:
   - ndisc/SUITE.md
   - nchat/README.md

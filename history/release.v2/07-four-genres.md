@@ -8,6 +8,7 @@ sha: dac8a702
 release: ndisc v0.1.4-beta.1
 apps: [ndisc, glmps, nview]
 kinds: [31237]
+after: [release.v2/02-genre-tag]
 sources:
   - ndisc/schema/glmps-genre-expansion-2026-06-14.md
 ---

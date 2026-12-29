@@ -7,6 +7,7 @@ sha: 03f312cf
 release: ndisc v0.6.0
 apps: [ndisc, glmps, nview]
 kinds: [31237]
+after: [release.v2/12-renames]
 sources:
   - ndisc/CHANGELOG.md
 ---

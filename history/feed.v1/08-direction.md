@@ -5,6 +5,7 @@ topic: feed.v1
 change: direction
 apps: [ndisc, glmps, nview, nplay]
 kinds: [31239, 1, 30023]
+after: [feed.v1/01-own-kind]
 sources:
   - ndisc/docs/backlog.md
 ---

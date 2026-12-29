@@ -35,9 +35,16 @@ Release path is `tauri build`, which runs Vite. **Never `cargo build --release`*
 - **History is Markdown in `history/<topic>/NN-name.md`**, one note per change,
   bundled at build time by `src/lib/history.ts`. Each has What changed and Why;
   where no reason was recorded, the note says so rather than guessing. Record
-  doubts and unsettled directions too, marked as undecided. Name
+  doubts and unsettled directions too, marked as undecided. `after:`
+  lists the notes a change grew out of (`[]` for a starting point). Name
   releases and contract checksums, **never commit hashes**: a history rewrite
   changes them all.
+- **Tree draws the same notes; `src/lib/tree.ts` works out the positions.** A note
+  hangs from the *first* id in `after:`, so put the main cause first; the others
+  become dashed lines. A new topic goes below the trunk until it is given a
+  place in `ABOVE` or `BELOW`, and is grey until it has a `--c-thread-*` colour.
+  Those colours are checked for colour-blind readers *in stacking order*; check
+  again before changing either. A new app belongs in `APP_GROUPS`.
 - **nref holds the why.** Versions, tags and what is ahead or behind belong to
   gtrack.
 - **Use js-yaml, not `yaml`.** schema.yaml is built on aliases, and the `yaml`

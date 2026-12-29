@@ -8,6 +8,7 @@ sha: a22fb5cd
 release: ndisc v0.1.1-beta.20
 apps: [ndisc, glmps]
 kinds: [31237, 5]
+after: []
 sources:
   - ndisc/schema/release.v1.json
   - ndisc/schema/README.md

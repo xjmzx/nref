@@ -6,6 +6,7 @@ change: fix
 release: ndisc v0.1.4-beta.8
 apps: [ndisc, glmps, nview]
 kinds: [5, 31239, 31237]
+after: [feed.v1/04-frozen, relays/03-deletions]
 sources:
   - ndisc/schema/feed.v1.json
   - ndisc/CHANGELOG.md

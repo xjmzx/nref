@@ -5,6 +5,7 @@ topic: relays
 change: direction
 apps: [nsign, nbridge]
 kinds: [24133, 4133]
+after: [relays/05-shared-hub]
 sources:
   - ndisc/SUITE.md
 ---

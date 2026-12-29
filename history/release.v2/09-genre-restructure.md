@@ -7,6 +7,7 @@ sha: 99a9b269
 release: ndisc v0.1.4-beta.2
 apps: [ndisc, glmps, nview]
 kinds: [31237]
+after: [release.v2/03-flat-genres, release.v2/07-four-genres]
 sources:
   - ndisc/schema/README.md
   - ndisc/CHANGELOG.md

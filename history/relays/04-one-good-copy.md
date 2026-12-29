@@ -6,6 +6,7 @@ change: fix
 release: ndisc v0.1.4-beta.8
 apps: [ndisc]
 kinds: [31237]
+after: [relays/03-deletions]
 sources:
   - ndisc/CHANGELOG.md
 ---

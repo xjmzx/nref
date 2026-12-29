@@ -6,6 +6,7 @@ change: defaults
 release: ndisc v0.1.0-beta
 apps: [ndisc]
 kinds: [31237]
+after: []
 sources:
   - ndisc/CHANGELOG.md
 ---

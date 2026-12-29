@@ -1,7 +1,7 @@
 // Small shared pieces: filter chips, the search box, link pills, the
 // master/detail frame both sections sit in.
 
-import { forwardRef, type ReactNode } from "react";
+import { forwardRef, useRef, useState, type ReactNode } from "react";
 import { ArrowLeft, Search, X } from "lucide-react";
 import { cn } from "../lib/cn";
 
@@ -143,7 +143,8 @@ export function Split({
   list: ReactNode;
   detail: ReactNode;
   showDetail: boolean;
-  onCloseDetail: () => void;
+  /** Leave out when the detail pane should always show: no way back is drawn. */
+  onCloseDetail?: () => void;
 }) {
   return (
     <div className="flex-1 min-h-0 flex">
@@ -156,7 +157,7 @@ export function Split({
         {list}
       </div>
       <div className={cn("flex-1 min-w-0 min-h-0 flex-col", showDetail ? "flex" : "hidden md:flex")}>
-        {showDetail && (
+        {showDetail && onCloseDetail && (
           <button
             onClick={onCloseDetail}
             className="md:hidden flex items-center gap-1.5 px-4 py-2 text-xs text-muted hover:text-fg border-b border-surface/60"
@@ -172,4 +173,28 @@ export function Split({
 
 export function Empty({ children }: { children: ReactNode }) {
   return <div className="flex-1 flex items-center justify-center text-sm text-muted p-8 text-center">{children}</div>;
+}
+
+/** A pane along the bottom whose top edge can be dragged. */
+export function Resizable({ onClose, children }: { onClose: () => void; children: ReactNode }) {
+  const pane = useRef<HTMLDivElement>(null);
+  const [share, setShare] = useState(42);
+  return (
+    <div ref={pane} className="relative shrink-0 min-h-0 flex flex-col border-t border-surface" style={{ height: `${share}%` }}>
+      <div
+        title="Drag to resize"
+        className="absolute inset-x-0 -top-1 h-2 z-30 cursor-row-resize touch-none hover:bg-accent/30"
+        onPointerDown={(e) => e.currentTarget.setPointerCapture(e.pointerId)}
+        onPointerMove={(e) => {
+          const box = pane.current?.parentElement?.getBoundingClientRect();
+          if (!box || !e.currentTarget.hasPointerCapture(e.pointerId)) return;
+          setShare(Math.min(80, Math.max(20, ((box.bottom - e.clientY) / box.height) * 100)));
+        }}
+      />
+      <button onClick={onClose} title="Close" aria-label="Close" className="absolute right-3 top-3 z-10 text-muted hover:text-fg">
+        <X size={14} />
+      </button>
+      {children}
+    </div>
+  );
 }

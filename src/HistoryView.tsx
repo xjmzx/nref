@@ -1,9 +1,11 @@
 import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
+import { getCurrentWindow } from "@tauri-apps/api/window";
 import { openUrl } from "@tauri-apps/plugin-opener";
 import { cn } from "./lib/cn";
 import type { Data } from "./lib/data";
-import { NOTES, NOTE_BY_ID, sourceUrl } from "./lib/history";
-import { Badge, Chip, ChipRow, Empty, LinkPill, SearchBox, Split } from "./components/bits";
+import { NOTES, NOTE_BY_ID, ledTo, sourceUrl, type Note } from "./lib/history";
+import { Badge, Chip, ChipRow, Empty, LinkPill, Resizable, SearchBox, Split } from "./components/bits";
+import TreeView from "./TreeView";
 import { NipDoc, scrollToAnchor } from "./components/NipDoc";
 
 const uniq = (xs: string[]) => [...new Set(xs)].sort();
@@ -20,14 +22,17 @@ const HINTS: Record<string, string> = {
   fix: "The apps read it wrongly; the contract didn't change",
   storage: "Where files are kept",
   defaults: "Which relays an app starts with",
+  rule: "What an app may or may not publish",
   direction: "Ideas, not decisions",
   appearance: "How it is shown; nothing published changed",
 };
 
 export default function HistoryView({
   data,
+  tree,
   selected,
   onSelect,
+  onNote,
   onKind,
   onNip,
   query,
@@ -35,8 +40,12 @@ export default function HistoryView({
   searchRef,
 }: {
   data: Data;
+  /** Draw the notes as a tree above the open one. */
+  tree: boolean;
   selected: string | null;
   onSelect: (id: string | null) => void;
+  /** Follow a cause link, so that Back returns here. */
+  onNote: (id: string) => void;
   onKind: (key: string) => void;
   onNip: (id: string, anchor?: string) => void;
   query: string;
@@ -57,6 +66,21 @@ export default function HistoryView({
         terms.every((t) => n.search.includes(t)),
     );
   }, [query, topic, app, change]);
+
+  // Full screen covers the app with the tree, and asks the window to go full
+  // screen as well. Leaving the section leaves it.
+  const [full, setFull] = useState(false);
+  useEffect(() => {
+    if (!tree) setFull(false);
+  }, [tree]);
+  useEffect(() => {
+    if (!full) return;
+    const ask = async (on: boolean) => getCurrentWindow().setFullscreen(on);
+    ask(true).catch(() => {});
+    return () => void ask(false).catch(() => {});
+  }, [full]);
+
+  const matches = useMemo(() => new Set(rows.map((n) => n.id)), [rows]);
 
   const listRef = useRef<HTMLDivElement>(null);
   const docRef = useRef<HTMLDivElement>(null);
@@ -83,6 +107,18 @@ export default function HistoryView({
           </Chip>
         ))}
       </ChipRow>
+    );
+
+  const links = (label: string, notes: Note[]) =>
+    notes.length > 0 && (
+      <div className="flex flex-wrap items-center gap-1">
+        <span className="text-[10px] uppercase tracking-wider text-muted mr-1">{label}</span>
+        {notes.map((n) => (
+          <LinkPill key={n.id} onClick={() => onNote(n.id)} title={`${n.date} · ${n.topic}`}>
+            {n.title}
+          </LinkPill>
+        ))}
+      </div>
     );
 
   const note = selected ? (NOTE_BY_ID.get(selected) ?? null) : null;
@@ -145,13 +181,15 @@ export default function HistoryView({
           {note.apps.map((a) => (
             <Badge key={a}>{a}</Badge>
           ))}
-          <span className="text-[10px] uppercase tracking-wider text-muted mx-1">kinds</span>
+          {note.kinds.length > 0 && <span className="text-[10px] uppercase tracking-wider text-muted mx-1">kinds</span>}
           {note.kinds.map((k) => (
             <LinkPill key={k} onClick={() => onKind(k)} title={data.kindByKey.get(k)?.description}>
               {k}
             </LinkPill>
           ))}
         </div>
+        {links("grew out of", note.after.flatMap((id) => NOTE_BY_ID.get(id) ?? []))}
+        {links("led to", ledTo(note.id))}
       </div>
       <div className="px-5 py-5 max-w-3xl">
         <NipDoc
@@ -176,5 +214,26 @@ export default function HistoryView({
     <Empty>Pick a change to see what it was and why.</Empty>
   );
 
+  if (tree)
+    return (
+      <Split
+        list={list}
+        showDetail
+        detail={
+          <div className={cn("flex flex-col min-h-0", full ? "fixed inset-0 z-50 bg-bg" : "flex-1")}>
+            <TreeView
+              selected={selected}
+              onSelect={onSelect}
+              matches={matches}
+              topic={topic}
+              onTopic={setTopic}
+              full={full}
+              onFull={setFull}
+            />
+            {note && <Resizable onClose={() => onSelect(null)}>{detail}</Resizable>}
+          </div>
+        }
+      />
+    );
   return <Split list={list} detail={detail} showDetail={note !== null} onCloseDetail={() => onSelect(null)} />;
 }

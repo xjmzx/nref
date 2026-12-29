@@ -5,6 +5,7 @@ topic: blossom
 change: direction
 apps: [ntree, nsmpl]
 kinds: [1063, 24242]
+after: [blossom/01-covers, clip.v1/01-standard-kind]
 sources:
   - ntree/src/lib/tauri.ts
   - nsmpl/README.md
@@ -13,9 +14,10 @@ sources:
 
 ## Where it stands
 
-ntree and nsmpl upload clips to nostr.build, then publish their address to my
-relay as kind 1063. All 11 published clips are there. Every release, label and
-feed picture is on our own server.
+The 11 clips on my relay are all stored at nostr.build. They came from the sample
+web page in May 2026. ntree and nsmpl upload there too, though none of their
+clips are on the relay. Every release, label and feed picture is on our own
+server.
 
 We would prefer to host them ourselves, like the pictures. **When they move is
 undecided.**

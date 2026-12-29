@@ -6,6 +6,7 @@ change: new reader
 release: nplay v0.1.0-beta.2
 apps: [nplay]
 kinds: [31239]
+after: [feed.v1/04-frozen]
 sources:
   - nplay/CHANGELOG.md
 ---
@@ -23,6 +24,11 @@ isn't their own.
 
 This is the thinking behind it, written down in December 2026. Whether it is the
 right call is still open.
+
+## Was it necessary?
+
+That question is one of the reasons these notes exist: to look back at each step
+and ask what it grew out of, and whether it still earns its place.
 
 ## How far it goes today
 

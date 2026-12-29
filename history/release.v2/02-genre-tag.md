@@ -8,6 +8,7 @@ sha: 24485014
 release: ndisc v0.1.3
 apps: [ndisc, glmps, nview]
 kinds: [31237]
+after: [release.v2/01-first-contract]
 sources:
   - ndisc/schema/v2-proposal.md
   - ndisc/schema/v2-proposal-glmps-reply.md

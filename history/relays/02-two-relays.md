@@ -6,6 +6,7 @@ change: defaults
 release: ndisc v0.1.3
 apps: [ndisc]
 kinds: [31237]
+after: [relays/01-own-relay]
 sources:
   - ndisc/CHANGELOG.md
 ---

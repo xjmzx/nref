@@ -1,7 +1,8 @@
 # nref as the suite's schematics — plan
 
 Recorded 2026-12-13. **Built so far:** the History section (2026-12-29), which
-was not in this plan; it starts with `release.v2`. Items marked *proposed* are
+was not in this plan; it covers the four
+contracts, Blossom, the relays and data portability. Items marked *proposed* are
 suggestions not yet agreed.
 
 ## Direction
@@ -91,6 +92,34 @@ Keeping it decides most of this:
 3. Technologies, hand-written.
 4. UI line art and the data-flow diagram.
 5. Licensing, when that decision is picked up again.
+
+## History as a tree (first version, 2026-12-29)
+
+Show the changes as a visual tree or timeline, and not only a list, leading up to
+today. **The purpose is to look back and ask whether each step was necessary,**
+such as nplay showing the feed. The Tree section draws it from the user's sketch:
+dates along the top, a trunk, branches above and below, and the note underneath.
+
+- Each note names what it grew out of in its `after:` line, and the app shows
+  both directions. The causes were filled in on 2026-12-29 from the notes, not
+  from a record made at the time, so expect to correct some.
+- The first frozen contract, `release.v1` (22 May 2026), is the main root: most
+  notes lead back to it. There are four smaller starting points: our own relay,
+  clips, folders with names, and `.ndj` tracklists.
+- Some notes have more than one cause, so it is not strictly a tree.
+- Blossom and the relays are not contracts. They run alongside, and join the
+  branches where a change crossed over, such as label pictures moving server.
+
+### When it grows (open, 2026-12-29)
+
+The timeline will get longer and branch further. At 60 notes the whole tree still
+fits one screen. Every note takes its own step to the right and every side branch
+its own row, so *fit* gets tighter with each one. Nothing is decided; ideas:
+
+- fold a finished stretch, such as a quarter or a year, into one step;
+- fold a thread to a single line, and open it when wanted;
+- show a chosen range of dates;
+- let a branch that ended give up its row sooner.
 
 ## Open
 

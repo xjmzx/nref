@@ -6,6 +6,7 @@ change: fix
 release: ndisc v0.5.0
 apps: [ndisc]
 kinds: [31237]
+after: [blossom/01-covers]
 sources:
   - ndisc/CHANGELOG.md
 ---

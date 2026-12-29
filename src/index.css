@@ -22,6 +22,23 @@
   --c-alert: 248 113 113;
   --c-mauve: 167 139 250;
   --c-auburn: 178 96 58;
+
+  /* The Tree's colours carry meaning, so every theme keeps them. They were
+     checked for colour-blind readers in the order the topics are stacked:
+     relays, blossom, release, labels, feed, clip, portability. The three group
+     colours also hold side by side in any pairing. Re-check before changing
+     one or moving a topic. */
+  --c-thread-relays: 51 140 237;
+  --c-thread-blossom: 231 102 36;
+  --c-thread-release: 0 168 136;
+  --c-thread-labels: 210 142 5;
+  --c-thread-feed: 226 77 139;
+  --c-thread-clip: 10 172 35;
+  --c-thread-portability: 152 135 239;
+  --c-group-1: 51 140 237;
+  --c-group-2: 231 102 36;
+  --c-group-3: 0 168 136;
+  --c-group-other: 150 150 156;
 }
 
 .theme-upleb {
@@ -78,6 +95,9 @@ body {
   height: 10px;
 }
 ::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-corner {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {

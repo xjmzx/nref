@@ -8,6 +8,7 @@ sha: a7c7f113
 release: ndisc v0.1.3
 apps: [ndisc, glmps, nview]
 kinds: [31237]
+after: [release.v2/02-genre-tag]
 sources:
   - ndisc/schema/v2-proposal-glmps-reply.md
 ---

@@ -7,6 +7,7 @@ version: v2.1.3
 release: ndisc v0.1.3
 apps: [ndisc, glmps]
 kinds: [31237]
+after: [release.v2/02-genre-tag]
 sources:
   - ndisc/schema/glmps-proposal-electronic-grey-2026-06-12.md
 ---

@@ -6,6 +6,7 @@ change: storage
 release: ndisc v0.5.1
 apps: [ndisc, glmps, nview]
 kinds: [31238]
+after: [blossom/01-covers, labels.v1/01-one-list]
 sources:
   - ndisc/CHANGELOG.md
 ---

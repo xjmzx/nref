@@ -6,6 +6,7 @@ change: new
 release: ndisc v0.1.4-beta.2
 apps: [ndisc, glmps, nview]
 kinds: [31239, 30000, 4550]
+after: [feed.v1/01-own-kind]
 sources:
   - ndisc/schema/current-feed-2026-06-23.md
   - ndisc/schema/feed.v1.json

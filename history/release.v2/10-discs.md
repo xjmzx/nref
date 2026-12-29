@@ -7,6 +7,7 @@ sha: 179fd563
 release: ndisc v0.1.4-beta.2
 apps: [ndisc, glmps, nview]
 kinds: [31237]
+after: [release.v2/08-tracks]
 sources:
   - ndisc/CHANGELOG.md
 ---
