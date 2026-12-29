@@ -14,7 +14,7 @@ export const SUITE_KINDS: Record<number, SuiteUse> = {
   // The catalogue spine.
   31237: { role: "release.v2 — a release", apps: "ndisc publishes · nview, glmps read" },
   31238: { role: "labels.v1 — record-label registry", apps: "ndisc publishes · nview, glmps read" },
-  31239: { role: "feed.v1 — feed-note channel", apps: "ndisc publishes · nplay, nview, ntree, nsmpl read" },
+  31239: { role: "feed.v1 — feed-note channel", apps: "ndisc publishes · nplay, nview, glmps read" },
   30000: { role: "contributor registry (NIP-51 list)", apps: "ndisc publishes · all read" },
   4550: { role: "per-note sign-off (NIP-72)", apps: "ndisc" },
   5: { role: "deletion (NIP-09)", apps: "ndisc, ntree, nsmpl, nview publish · all read" },

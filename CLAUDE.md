@@ -34,7 +34,8 @@ Release path is `tauri build`, which runs Vite. **Never `cargo build --release`*
   the contract changes there, change it here.
 - **History is Markdown in `history/<topic>/NN-name.md`**, one note per change,
   bundled at build time by `src/lib/history.ts`. Each has What changed and Why;
-  where no reason was recorded, the note says so rather than guessing. Name
+  where no reason was recorded, the note says so rather than guessing. Record
+  doubts and unsettled directions too, marked as undecided. Name
   releases and contract checksums, **never commit hashes**: a history rewrite
   changes them all.
 - **nref holds the why.** Versions, tags and what is ahead or behind belong to

@@ -16,6 +16,10 @@ const HINTS: Record<string, string> = {
   additive: "Something optional was added; old readers ignore it",
   relaxation: "A limit was loosened; every earlier event stays valid",
   rename: "A published name changed",
+  "new reader": "Another app began reading it",
+  fix: "The apps read it wrongly; the contract didn't change",
+  storage: "Where files are kept",
+  direction: "Ideas, not decisions",
   appearance: "How it is shown; nothing published changed",
 };
 

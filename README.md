@@ -17,7 +17,8 @@ from two git checkouts you already have. Part of the n-suite (Tauri 2 · React).
 - **NIPs** — full-text search, filter by series and status, and read the spec
   rendered in the app. Links between NIPs stay inside the app.
 - **History** — what changed in the n-suite's own use of Nostr, and why. It
-  starts with `release.v2`, the contract behind kind 31237. A kind lists the
+  covers `release.v2`, the contract behind kind 31237, and `feed.v1`, behind
+  31239. A kind lists the
   changes that touched it.
 - **Cross-links** — a kind links to the NIP that defines it and to every NIP
   that mentions it; a NIP lists its kinds.
