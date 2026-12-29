@@ -3,7 +3,7 @@
 No wire contract: nref reads the public NIPs and kind registry and publishes
 nothing.
 
-## Unreleased
+## 0.3.0 — 2026-12-29
 
 - **History covers all four contracts**: `labels.v1`, the list of record labels
   behind kind 31238 (7 notes), and `clip.v1`, audio clips, kind 1063 (6). It also
