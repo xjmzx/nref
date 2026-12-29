@@ -18,7 +18,8 @@ sources:
 
 ## Why
 
-The reason for five isn't recorded.
+The three genres widen the scope, so the list is useful with popular genres.
+The reason for a limit of five, rather than another number, isn't recorded.
 
 ## Why it stayed v2
 

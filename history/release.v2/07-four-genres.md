@@ -19,7 +19,7 @@ to 22.
 
 ## Why
 
-The reason for choosing these four isn't recorded. The note does say `bass` is
+The scope had to widen for the list to be useful with popular genres. `bass` is
 meant broadly, covering dubstep, grime, garage and 2-step.
 
 ## What it exposed

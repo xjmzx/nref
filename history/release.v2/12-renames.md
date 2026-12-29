@@ -20,7 +20,8 @@ sources:
 ## Why
 
 Both new names cover more: spoken word as well as poetry, and conscious hip-hop
-and beyond. The reason for the three additions isn't recorded.
+and beyond. The three additions widen the scope, so the list is useful with
+popular genres.
 
 ## Why it stayed v2
 

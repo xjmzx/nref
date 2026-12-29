@@ -3,12 +3,12 @@
 No wire contract: nref reads the public NIPs and kind registry and publishes
 nothing.
 
-## Unreleased
+## 0.2.0 — 2026-12-29
 
 - **History section** (`3`): what changed in the suite's use of Nostr, and why.
-  It covers `release.v2` (15 notes) and `feed.v1` (9 notes), May to December
-  2026. Search it, or filter by contract, app and kind of change. A kind's page lists the changes that
-  touched it.
+  It covers `release.v2` (15 notes), `feed.v1` (9), Blossom (7) and relays
+  (10), May to December 2026. Search it, or filter by topic, app and kind of
+  change. A kind's page lists the changes that touched it.
 - The n-suite kinds list adds 5 (deletions) and 4133 (the signer's approval
   requests), and names the apps that really read 31239: nplay, nview and glmps.
 - `make check` now fails on private data in any file (addresses, emails, keys,

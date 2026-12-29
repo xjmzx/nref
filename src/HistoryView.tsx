@@ -19,6 +19,7 @@ const HINTS: Record<string, string> = {
   "new reader": "Another app began reading it",
   fix: "The apps read it wrongly; the contract didn't change",
   storage: "Where files are kept",
+  defaults: "Which relays an app starts with",
   direction: "Ideas, not decisions",
   appearance: "How it is shown; nothing published changed",
 };
