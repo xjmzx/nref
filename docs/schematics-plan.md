@@ -1,6 +1,7 @@
 # nref as the suite's schematics — plan
 
-Recorded 2026-12-13. **Nothing here is built.** Items marked *proposed* are
+Recorded 2026-12-13. **Built so far:** the History section (2026-12-29), which
+was not in this plan; it starts with `release.v2`. Items marked *proposed* are
 suggestions not yet agreed.
 
 ## Direction

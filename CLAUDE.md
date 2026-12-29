@@ -32,6 +32,13 @@ Release path is `tauri build`, which runs Vite. **Never `cargo build --release`*
   the UI shows, not noise to hide.
 - **`src/lib/suite.ts` mirrors SUITE.md's wire-contract table by hand.** When
   the contract changes there, change it here.
+- **History is Markdown in `history/<topic>/NN-name.md`**, one note per change,
+  bundled at build time by `src/lib/history.ts`. Each has What changed and Why;
+  where no reason was recorded, the note says so rather than guessing. Name
+  releases and contract checksums, **never commit hashes**: a history rewrite
+  changes them all.
+- **nref holds the why.** Versions, tags and what is ahead or behind belong to
+  gtrack.
 - **Use js-yaml, not `yaml`.** schema.yaml is built on aliases, and the `yaml`
   package refuses a document past 100 of them by default.
 - **`pull` is fast-forward only, on purpose.** These are the user's working
@@ -39,13 +46,17 @@ Release path is `tauri build`, which runs Vite. **Never `cargo build --release`*
 
 ## Traps
 
+- **This repo is public.** `make check` runs `scripts/check-notes.mjs`, which
+  fails on addresses, emails, keys and home paths. Words that are private in
+  themselves go in `private-words.local` (ignored by git), one per line. If the
+  app ever needs personal content, the repo goes private first.
+- **For an app that is still private** (nsign, nbridge), say only what nfunc.xyz
+  already says.
 - **No keys, no relays, no database**, and it should stay that way.
 - **The webview must never navigate.** Every link in a rendered NIP goes
   through `NipDoc`'s `a` override: NIP links move inside the app, anchors
   scroll, the rest go to `openUrl`. Images are replaced by their alt text so
   reading a spec makes no network request.
-- **`icon.svg` is a placeholder** (the `n` on the tile, cut from nping's
-  master). Replace it with a Figma master and run `make icons`.
 - Debug builds use `nref.dev.json`, so `make dev` never re-points the
   installed app's checkouts.
 

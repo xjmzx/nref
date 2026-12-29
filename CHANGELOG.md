@@ -3,6 +3,17 @@
 No wire contract: nref reads the public NIPs and kind registry and publishes
 nothing.
 
+## Unreleased
+
+- **History section** (`3`): what changed in the suite's use of Nostr, and why.
+  It starts with `release.v2`, 15 changes from May to December 2026. Search it,
+  or filter by app and kind of change. A kind's page lists the changes that
+  touched it.
+- The n-suite kinds list adds 5 (deletions) and 4133 (the signer's approval
+  requests).
+- `make check` now fails on private data in any file (addresses, emails, keys,
+  home paths) and on a note that is missing its reason.
+
 ## 0.1.2 — 2026-11-24
 
 ### Added — update check on the version chip

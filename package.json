@@ -7,6 +7,7 @@
     "dev": "vite",
     "build": "tsc && vite build",
     "preview": "vite preview",
+    "check:notes": "node scripts/check-notes.mjs",
     "install:app": "bash ./install.sh",
     "tauri": "tauri"
   },

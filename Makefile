@@ -25,7 +25,7 @@ help:
 	@echo "                  (default PREFIX=\$$HOME/.local; sudo PREFIX=/usr/local for system-wide)"
 	@echo "  ./install.sh    build a .app and install it to /Applications  [macOS]"
 	@echo "  make uninstall  remove what 'install' put down"
-	@echo "  make check      typecheck + cargo check (no build)"
+	@echo "  make check      private-data and notes check + typecheck + cargo check"
 	@echo "  make clean      remove dist/ and src-tauri/target/"
 	@echo "  make version V=0.1.2   bump the version in all five files at once"
 
@@ -79,6 +79,7 @@ $(TAURI_BIN): $(shell find src src-tauri/src src-tauri/icons -type f) package.js
 	npm run tauri build -- --no-bundle
 
 check:
+	npm run check:notes
 	npm run build
 	cd src-tauri && cargo check
 

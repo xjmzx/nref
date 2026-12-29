@@ -17,6 +17,7 @@ export const SUITE_KINDS: Record<number, SuiteUse> = {
   31239: { role: "feed.v1 — feed-note channel", apps: "ndisc publishes · nplay, nview, ntree, nsmpl read" },
   30000: { role: "contributor registry (NIP-51 list)", apps: "ndisc publishes · all read" },
   4550: { role: "per-note sign-off (NIP-72)", apps: "ndisc" },
+  5: { role: "deletion (NIP-09)", apps: "ndisc, ntree, nsmpl, nview publish · all read" },
   7: { role: "reactions / ratings (NIP-25)", apps: "ndisc, ntree, nsmpl, nview publish · all read" },
   1063: { role: "clip.v1 — clip / sample file metadata (NIP-94)", apps: "ntree (clips), nsmpl (samples)" },
   // Media, beside the spine (Blossom).
@@ -31,4 +32,5 @@ export const SUITE_KINDS: Record<number, SuiteUse> = {
   4: { role: "legacy NIP-04 DM — read, never written", apps: "nchat" },
   // The remote signer.
   24133: { role: "NIP-46 remote signing (app ⇄ signer)", apps: "nsign · nview, glmps logins" },
+  4133: { role: "approval-v1 — a signing request, for a person to decide", apps: "nsign ⇄ nbridge" },
 };

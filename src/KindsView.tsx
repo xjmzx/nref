@@ -3,6 +3,7 @@ import { ExternalLink } from "lucide-react";
 import { openUrl } from "@tauri-apps/plugin-opener";
 import { cn } from "./lib/cn";
 import { kindLabel, type Data, type KindClass, type KindEntry } from "./lib/data";
+import { NOTES } from "./lib/history";
 import { useStored } from "./lib/ui";
 import { Badge, Chip, ChipRow, Empty, LinkPill, SearchBox, Split } from "./components/bits";
 import { TagShape } from "./components/TagShape";
@@ -36,6 +37,7 @@ export default function KindsView({
   selected,
   onSelect,
   onNip,
+  onNote,
   query,
   setQuery,
   searchRef,
@@ -44,6 +46,7 @@ export default function KindsView({
   selected: string | null;
   onSelect: (key: string | null) => void;
   onNip: (id: string) => void;
+  onNote: (id: string) => void;
   query: string;
   setQuery: (q: string) => void;
   searchRef: RefObject<HTMLInputElement | null>;
@@ -164,12 +167,23 @@ export default function KindsView({
       list={list}
       showDetail={entry !== null}
       onCloseDetail={() => onSelect(null)}
-      detail={entry ? <KindDetail e={entry} data={data} onNip={onNip} /> : <Empty>Pick a kind to see its tags and the NIP that defines it.</Empty>}
+      detail={entry ? <KindDetail e={entry} data={data} onNip={onNip} onNote={onNote} /> : <Empty>Pick a kind to see its tags and the NIP that defines it.</Empty>}
     />
   );
 }
 
-function KindDetail({ e, data, onNip }: { e: KindEntry; data: Data; onNip: (id: string) => void }) {
+function KindDetail({
+  e,
+  data,
+  onNip,
+  onNote,
+}: {
+  e: KindEntry;
+  data: Data;
+  onNip: (id: string) => void;
+  onNote: (id: string) => void;
+}) {
+  const notes = NOTES.filter((n) => n.kinds.includes(e.key));
   // Tags the kind's own list doesn't define but its required/multiple lists
   // name, or that every kind may carry.
   const own = new Set(e.tags.map((t) => t.name));
@@ -211,6 +225,17 @@ function KindDetail({ e, data, onNip }: { e: KindEntry; data: Data; onNip: (id: 
             {!e.inRegistry && !e.inReadme && " — a suite-private kind: neither public source lists it."}
           </div>
         </div>
+      )}
+
+      {notes.length > 0 && (
+        <Block title={`How the n-suite's use of it changed (${notes.length})`}>
+          {notes.map((n) => (
+            <button key={n.id} onClick={() => onNote(n.id)} className="w-full flex items-baseline gap-2 py-0.5 text-left text-sm hover:text-accent">
+              <span className="font-mono text-xs text-muted shrink-0">{n.date}</span>
+              <span className="min-w-0 truncate">{n.title}</span>
+            </button>
+          ))}
+        </Block>
       )}
 
       <Block title="Defined by">

@@ -6,6 +6,7 @@ from two git checkouts you already have. Part of the n-suite (Tauri 2 · React).
 | Section | Source |
 |---|---|
 | **Kinds** | [`registry-of-kinds`](https://github.com/nostr-protocol/registry-of-kinds)' `schema.yaml`, merged with the *Event Kinds* table in the NIPs README |
+| **History** | the notes in [`history/`](history), one per change |
 | **NIPs** | [`nips`](https://github.com/nostr-protocol/nips)' `01.md … 99.md` and the lettered `5A.md`, `EE.md`, … |
 
 - **Kinds** — search by number, name, tag or NIP; filter by class (regular /
@@ -15,6 +16,9 @@ from two git checkouts you already have. Part of the n-suite (Tauri 2 · React).
   — with required and repeatable tags marked.
 - **NIPs** — full-text search, filter by series and status, and read the spec
   rendered in the app. Links between NIPs stay inside the app.
+- **History** — what changed in the n-suite's own use of Nostr, and why. It
+  starts with `release.v2`, the contract behind kind 31237. A kind lists the
+  changes that touched it.
 - **Cross-links** — a kind links to the NIP that defines it and to every NIP
   that mentions it; a NIP lists its kinds.
 - The footer shows which commit of each checkout you are looking at; **pull**
@@ -35,11 +39,11 @@ the footer and pick the folder.
 ```
 make deps     # once
 make dev      # hot reload
-make check    # typecheck + cargo check
+make check    # private-data and notes check + typecheck + cargo check
 make install  # Linux: binary + .desktop under ~/.local
 ```
 
 ## Keys
 
-`/` or `Ctrl+K` search · `↑` `↓` move through results · `1` / `2` switch section ·
+`/` or `Ctrl+K` search · `↑` `↓` move through results · `1` / `2` / `3` switch section ·
 `Alt+←` back · click the wordmark to cycle the theme.

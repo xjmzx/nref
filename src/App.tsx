@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { ArrowLeft, BookOpen, Download, FolderOpen, Hash, RefreshCw } from "lucide-react";
+import { ArrowLeft, BookOpen, Download, FolderOpen, Hash, History, RefreshCw } from "lucide-react";
 import { getVersion } from "@tauri-apps/api/app";
 import { cn } from "./lib/cn";
 import { build, githubBase } from "./lib/data";
@@ -7,13 +7,17 @@ import { load, pickPath, pull, type Loaded, type RepoState, type Which } from ".
 import { ago, useStored, useToast } from "./lib/ui";
 import KindsView from "./KindsView";
 import NipsView from "./NipsView";
+import HistoryView from "./HistoryView";
+import { NOTES } from "./lib/history";
 import { VersionChip } from "./components/VersionChip";
 
-// nref has two sections over two git checkouts: Kinds (registry-of-kinds'
+// nref has three sections. Two read git checkouts: Kinds (registry-of-kinds'
 // schema.yaml merged with the NIPs README table) and NIPs (the NN.md files,
-// rendered). They cross-link, so a shared back-stack lives here.
+// rendered). The third, History, is the decision notes bundled from history/.
+// They cross-link, so a shared back-stack lives here.
 
-type Section = "kinds" | "nips";
+type Section = "kinds" | "nips" | "history";
+const SECTIONS: readonly Section[] = ["kinds", "nips", "history"];
 const THEMES = ["mono", "fizx", "upleb"] as const;
 type Theme = (typeof THEMES)[number];
 
@@ -22,11 +26,12 @@ interface Loc {
   kind: string | null;
   nip: string | null;
   anchor: string | null;
+  note: string | null;
 }
 
 export default function App() {
   const [theme, setTheme] = useStored<Theme>("nref.theme", "mono", THEMES);
-  const [section, setSection] = useStored<Section>("nref.section", "kinds", ["kinds", "nips"]);
+  const [section, setSection] = useStored<Section>("nref.section", "kinds", SECTIONS);
   const [loaded, setLoaded] = useState<Loaded | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState<"load" | "pull" | null>("load");
@@ -36,9 +41,11 @@ export default function App() {
   const [kind, setKind] = useState<string | null>(null);
   const [nip, setNip] = useState<string | null>(null);
   const [anchor, setAnchor] = useState<string | null>(null);
+  const [note, setNote] = useState<string | null>(null);
   const [back, setBack] = useState<Loc[]>([]);
   const [kindQuery, setKindQuery] = useState("");
   const [nipQuery, setNipQuery] = useState("");
+  const [noteQuery, setNoteQuery] = useState("");
   const searchRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -100,7 +107,7 @@ export default function App() {
 
   // Cross-section jumps push where you were; plain list clicks don't, or the
   // back button would replay every row you arrowed past.
-  const here = (): Loc => ({ section, kind, nip, anchor });
+  const here = (): Loc => ({ section, kind, nip, anchor, note });
   const jumpToNip = (id: string, a?: string) => {
     setBack((b) => [...b.slice(-49), here()]);
     setSection("nips");
@@ -112,6 +119,11 @@ export default function App() {
     setSection("kinds");
     setKind(key);
   };
+  const jumpToNote = (id: string) => {
+    setBack((b) => [...b.slice(-49), here()]);
+    setSection("history");
+    setNote(id);
+  };
   const goBack = useCallback(() => {
     setBack((b) => {
       const last = b[b.length - 1];
@@ -120,6 +132,7 @@ export default function App() {
       setKind(last.kind);
       setNip(last.nip);
       setAnchor(last.anchor);
+      setNote(last.note);
       return b.slice(0, -1);
     });
   }, [setSection]);
@@ -134,8 +147,8 @@ export default function App() {
       } else if (e.key === "ArrowLeft" && e.altKey) {
         e.preventDefault();
         goBack();
-      } else if (!typing && !e.ctrlKey && !e.metaKey && !e.altKey && (e.key === "1" || e.key === "2")) {
-        setSection(e.key === "1" ? "kinds" : "nips");
+      } else if (!typing && !e.ctrlKey && !e.metaKey && !e.altKey && ["1", "2", "3"].includes(e.key)) {
+        setSection(SECTIONS[Number(e.key) - 1]);
       }
     };
     window.addEventListener("keydown", onKey);
@@ -178,6 +191,9 @@ export default function App() {
               <span>
                 <span className="text-fg font-mono">{data.nips.filter((n) => n.unrecommended).length}</span> unrecommended
               </span>
+              <span>
+                <span className="text-fg font-mono">{NOTES.length}</span> changes
+              </span>
             </>
           )}
         </div>
@@ -200,6 +216,7 @@ export default function App() {
               [
                 ["kinds", Hash, "Kinds — the event kind registry  (1)"],
                 ["nips", BookOpen, "NIPs — read the specs  (2)"],
+                ["history", History, "History — what changed in the suite, and why  (3)"],
               ] as const
             ).map(([s, Icon, label]) => (
               <button
@@ -212,7 +229,7 @@ export default function App() {
                 )}
               >
                 <Icon size={14} />
-                <span className="hidden md:inline">{s === "kinds" ? "Kinds" : "NIPs"}</span>
+                <span className="hidden md:inline">{s === "kinds" ? "Kinds" : s === "nips" ? "NIPs" : "History"}</span>
               </button>
             ))}
           </div>
@@ -229,8 +246,20 @@ export default function App() {
           selected={kind}
           onSelect={setKind}
           onNip={jumpToNip}
+          onNote={jumpToNote}
           query={kindQuery}
           setQuery={setKindQuery}
+          searchRef={searchRef}
+        />
+      ) : section === "history" ? (
+        <HistoryView
+          data={data}
+          selected={note}
+          onSelect={setNote}
+          onKind={jumpToKind}
+          onNip={jumpToNip}
+          query={noteQuery}
+          setQuery={setNoteQuery}
           searchRef={searchRef}
         />
       ) : (
