@@ -84,7 +84,7 @@ owned. Each device works those out for itself.
 | Mix tracklists as plain files | Built in nplay 0.9.0 |
 | Merging two sets of marks | Built in nplay 0.16.0, with a file to save and load. Tried between two sets of folders on one computer, not yet on a second device |
 | Playlists that find their tracks by name | Built in nplay 0.15.0 |
-| Playing on a phone with the screen off | Tried 2027-01-02 on one Android phone, with a bare test app: works |
+| Playing on a phone with the screen off | Tried 2027-01-02 on two OnePlus phones, one with LineageOS and one with OnePlus's own system, with a bare test app: works |
 | nplay on a phone | Not started |
 | A reader that shows more than one discography | Not started; the releases it needs are published |
 
@@ -179,12 +179,21 @@ Steps 1 to 4 are useful on the computers, with or without a phone.
    The rules are in nplay's
    [`my-listening.md`](https://github.com/xjmzx/nplay/blob/main/docs/my-listening.md).
 5. **A bare phone test** (Android first): one file, playing with the screen
-   locked. *Done 2027-01-02, on Android 15.* A mix from a folder the user picked
-   played for 11:23 with the screen off and the cable out. The sound kept up for
-   all of it, at worst 11 ms behind in any 2 seconds. Pause and play worked from
-   the lock screen. In the emulator it also played on in forced deep sleep, and
-   the picked folder was remembered. Not tried: headphone buttons, longer than 11
-   minutes, other makes of phone (some stop apps to save battery), and iOS.
+   locked. *Done 2027-01-02, on two OnePlus phones.* A mix from a folder the user
+   picked was played with the screen off, the cable out and the battery settings
+   as they come:
+
+   | | Screen off | Sound played | Worst 2 seconds |
+   |---|---|---|---|
+   | LineageOS, Android 15 | 11:23 | 11:23 | 11 ms behind |
+   | OxygenOS 12.1, Android 12 | 35:19 | 35:19 | 14 ms behind |
+
+   OxygenOS was the harder test, as it is known for closing apps to save battery.
+   Pause and play work from the lock screen on both. **Up to Android 12 the lock
+   screen takes its buttons from the notification**, so each needs an icon: the
+   test app had none at first, and showed no button there.
+   Not tried: headphone buttons,
+   other makes of phone, and iOS.
 6. **nplay on the phone, receiving only**: the discography, small covers and a
    few albums.
 7. **The phone sends back** its stars and playlists.
