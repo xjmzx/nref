@@ -21,7 +21,7 @@ place.
 - **The copy goes one way.** The backup never sends anything back and never
   publishes.
 - **The Mac and Windows are separate**, as if they belonged to other people. Each
-  keeps its own discography.
+  keeps its own discography. The next notes build on this.
 
 ## Why
 

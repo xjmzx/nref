@@ -10,28 +10,37 @@ sources:
   - nref/docs/device-sync-plan.md
 ---
 
-## The idea
+## What was decided
 
-The main computer and the Mac publish separate discographies under separate keys.
-A reader could show either, or compare them: what is in both, and what is only in
-one. **Nothing is built.**
+A discography belongs to a person, not to a computer or a shop. For testing there
+are two: Alice, who has Linux and likes Bandcamp, and Bob, who has a Mac and likes
+Apple Music. Both are me, one collection in two halves.
+
+- **One person's devices** can sync everything.
+- **Looking at someone else's** means reading what they published.
+- **Stars, tracklists and playlists are personal** and never cross.
 
 ## Why
 
-It tries out how devices, identities and discographies relate, without touching
-anyone's data: a reader only reads. A phone that shows more than one discography
-would need the same answers.
+The split began as a convenience, with different systems and software. Tying a
+discography to a computer, or to a shop, would mean moving releases between keys
+whenever either changed. A person can have any devices and buy anywhere.
+
+## The idea that follows
+
+A reader could show Alice's, Bob's, or both: what they share and what only one of
+them has. **Nothing is built.** It only reads, so it is a safe way to try out how
+devices, identities and discographies relate.
 
 ## What was found
 
-- 574 albums are in both, by name. The main one has 2,063 and the Mac 1,483.
-- The Mac's is nearly all Apple Music. The main one is a mixture, with more from
-  Apple Music than from Bandcamp.
-- The readers have one owner's key in their code, so today they show only the
-  main one.
+- 574 albums are in both, by name. Alice has 2,063 and Bob 1,483.
+- Bob's is nearly all Apple Music. Alice's is a mixture, with more from Apple
+  Music than from Bandcamp.
+- The readers have one owner's key in their code, so today they show only
+  Alice's.
 - Sources are published, but collections aren't.
 
 ## Still undecided
 
-- Whether a discography stands for a computer or for where the music came from.
-- Whether to show publicly that one person holds both keys.
+- Whether collections should be published.

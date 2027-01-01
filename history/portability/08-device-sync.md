@@ -34,6 +34,5 @@ can't, so "the newest device wins" would lose work.
 
 ## Still undecided
 
-- Whose discography the phone shows, when three computers each have one.
-- Whether stars cross between computers that otherwise stay separate.
+- Whose phone it is first, now that a discography belongs to a person.
 - Whether nplay may hold a key. Copying files needs none.
