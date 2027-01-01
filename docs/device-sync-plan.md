@@ -1,6 +1,6 @@
 # ndisc to nplay, and nplay to nplay: the device sync plan
 
-Started 2027-01-01. **A plan: steps 1 to 3 are built.** Items marked
+Started 2027-01-01. **A plan: steps 1 to 4 are built.** Items marked
 *proposed* are suggestions not yet agreed. This note is about moving data between
 devices. What the phone player should be like is in ndisc's
 [`player-design-2026-09-30.md`](https://github.com/xjmzx/ndisc/blob/main/schema/player-design-2026-09-30.md),
@@ -81,7 +81,7 @@ owned. Each device works those out for itself.
 | Copy everything to a second computer and open it there | Worked once, by hand, where the music folders have the same paths |
 | Stars kept by name, with the time of the last change | Built in nplay 0.10.0 |
 | Mix tracklists as plain files | Built in nplay 0.9.0 |
-| Merging two sets of marks | Designed, not built |
+| Merging two sets of marks | Built in nplay 0.16.0, with a file to save and load. Tried between two sets of folders on one computer, not yet on a second device |
 | Playlists that find their tracks by name | Built in nplay 0.15.0 |
 | nplay on a phone | Not started |
 | A reader that shows more than one discography | Not started; the releases it needs are published |
@@ -163,9 +163,13 @@ Steps 1 to 4 are useful on the computers, with or without a phone.
    found by its path, or else by artist, title and length. It helps on one
    computer too: playlists made before files were replaced find their tracks again.
    The old list is kept as it was.
-4. **Save and load "my listening"** (nplay): stars, tracklists and playlists in
-   one file, merged on loading. The merge comes first, with tests, as it is the
-   part that can lose work.
+4. **Save and load "my listening"** (nplay). *Built 2027-01-01, nplay 0.16.0.*
+   Stars, tracklists and chosen playlists in one file, shown before it is loaded
+   and then merged. Something missing from the file is never deleted. Where nplay
+   can't tell which tracklist is right it asks, and a playlist changed on both
+   devices is kept twice. A file from another person's discography is refused.
+   The rules are in nplay's
+   [`my-listening.md`](https://github.com/xjmzx/nplay/blob/main/docs/my-listening.md).
 5. **A bare phone test** (Android first): one file, playing with the screen
    locked. It doesn't depend on steps 1 to 4. It decides what the phone app is
    built with, so it is worth doing early.
@@ -256,7 +260,8 @@ on a different one each.
   never gives the key out. The tracklist design needs a secret that every device
   can have.
 - **Can the clocks be trusted?** "The latest change wins" depends on each
-  device's clock. For a star the worst case is one click. Tracklists ask instead.
+  device's clock. For a star the worst case is one click. Tracklists and
+  playlists don't use clocks (nplay 0.16.0).
 - **How often is anything changed on two devices?** If hardly ever, step 7 may be
   enough.
 
