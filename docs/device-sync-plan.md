@@ -128,12 +128,12 @@ owned. Each device works those out for itself.
 |---|---|---|
 | **Built on** | The main computer | The Mac only: it needs Xcode |
 | **Already there** | The Android SDK; nview, built with Capacitor | nview, built with Capacitor |
-| **Missing for Tauri** | The NDK, and Rust's Android targets | Rust's iOS targets, if the Mac lacks them (not checked) |
+| **Also needed for Tauri** | The NDK, Rust's Android targets and Java 21 (all there since 2027-01-02) | Rust's iOS targets, if the Mac lacks them (not checked) |
 | **Signing** | A key of our own. Losing it means no updates to the installed app, so it needs a backup | An Apple developer identity. With a free one the app stops after a week and has to be installed again |
 | **Music folders** | The user picks a folder | The app's own folder, shown in Files |
 | **Playing with the screen locked** | A foreground media service, with lock-screen controls | The background audio mode, with lock-screen controls |
 
-**The main choice is Tauri or Capacitor.** Tauri could reuse nplay's Rust: reading
+**The main choice was Tauri or Capacitor** (decided below: Tauri). Tauri could reuse nplay's Rust: reading
 tags, the library and the audio decoding. Whether its sound output works well on
 a phone, and in the background, is untested. Capacitor is known from nview, but
 the playing would be written again.
@@ -142,7 +142,24 @@ the playing would be written again.
 service, is enough to play a file. So nplay's Rust sound output isn't needed on
 Android, and wasn't tried. Either choice would use the same small piece of Android
 code. What is left to weigh is the rest: Tauri reuses nplay's tag reading, library
-and merging, Capacitor is known from nview. **Not decided.** iOS hasn't been tried.
+and merging, Capacitor is known from nview. iOS hasn't been tried.
+
+**Tauri was then tried (2027-01-02), and nplay runs.** nplay 0.16.0 itself, with a
+few lines changed, on the OxygenOS phone: it found all 143 tracks there in 0.8
+seconds, as 16 albums, with the right names, years and covers, and showed them in
+its own window. What it also showed:
+
+- **Ordinary file paths work for music and covers**, with Android's permission to
+  read them. The folder picker isn't needed for that.
+- **Files beside the music don't.** Reading and writing an `.ndj` there was
+  refused. So a phone keeps its tracklists in nplay's own data, which is how "my
+  listening" brings them anyway.
+- **nplay's own sound output doesn't start** there. It isn't needed: see step 5.
+- The window fits better than expected, but the header is cut off at the right
+  and its buttons sit under the system's bars.
+
+**Decided 2027-01-02: Tauri.** The code that merges tracklists then exists once, and
+is the same on every device.
 
 ## How it could travel
 
