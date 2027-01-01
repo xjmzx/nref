@@ -1,6 +1,6 @@
 # ndisc to nplay, and nplay to nplay: the device sync plan
 
-Started 2027-01-01. **A plan: steps 1 and 2 are built.** Items marked
+Started 2027-01-01. **A plan: steps 1 to 3 are built.** Items marked
 *proposed* are suggestions not yet agreed. This note is about moving data between
 devices. What the phone player should be like is in ndisc's
 [`player-design-2026-09-30.md`](https://github.com/xjmzx/ndisc/blob/main/schema/player-design-2026-09-30.md),
@@ -82,7 +82,7 @@ owned. Each device works those out for itself.
 | Stars kept by name, with the time of the last change | Built in nplay 0.10.0 |
 | Mix tracklists as plain files | Built in nplay 0.9.0 |
 | Merging two sets of marks | Designed, not built |
-| Playlists | Stored by file path, so they can't travel yet |
+| Playlists that find their tracks by name | Built in nplay 0.15.0 |
 | nplay on a phone | Not started |
 | A reader that shows more than one discography | Not started; the releases it needs are published |
 
@@ -159,8 +159,10 @@ Steps 1 to 4 are useful on the computers, with or without a phone.
 2. **See it all, play what's here** (nplay). *Built 2027-01-01, nplay 0.14.0 and
    ndisc 0.28.0.* Albums are found by the path inside their folder, and releases
    without music here can be shown, marked as not on this device.
-3. **Playlists by name** (nplay), as stars already are. Keep the old list as it
-   was.
+3. **Playlists by name** (nplay). *Built 2027-01-01, nplay 0.15.0.* A track is
+   found by its path, or else by artist, title and length. It helps on one
+   computer too: playlists made before files were replaced find their tracks again.
+   The old list is kept as it was.
 4. **Save and load "my listening"** (nplay): stars, tracklists and playlists in
    one file, merged on loading. The merge comes first, with tests, as it is the
    part that can lose work.
