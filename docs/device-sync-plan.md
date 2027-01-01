@@ -1,6 +1,6 @@
 # ndisc to nplay, and nplay to nplay: the device sync plan
 
-Started 2027-01-01. **A plan: only step 1 is built.** Items marked
+Started 2027-01-01. **A plan: steps 1 and 2 are built.** Items marked
 *proposed* are suggestions not yet agreed. This note is about moving data between
 devices. What the phone player should be like is in ndisc's
 [`player-design-2026-09-30.md`](https://github.com/xjmzx/ndisc/blob/main/schema/player-design-2026-09-30.md),
@@ -76,8 +76,8 @@ owned. Each device works those out for itself.
 | Piece | State on 2027-01-01 |
 |---|---|
 | ndisc writes the discography as a file (`catalogue.json`, about 0.5 MB) | Works |
-| The file says where each album sits inside its named folder, its year, and whose discography it is | Built in ndisc 0.27.0; nothing reads it yet |
-| nplay shows its labels, collections and colours | Works, on the same computer |
+| The file says where each album sits inside its named folder, its year, and whose discography it is | Built in ndisc 0.27.0, and read by nplay 0.14.0 |
+| nplay shows its labels, collections and colours | Works. From nplay 0.14.0 also where the folders are somewhere else; tried with changed paths, not yet on a second device |
 | Copy everything to a second computer and open it there | Worked once, by hand, where the music folders have the same paths |
 | Stars kept by name, with the time of the last change | Built in nplay 0.10.0 |
 | Mix tracklists as plain files | Built in nplay 0.9.0 |
@@ -88,25 +88,25 @@ owned. Each device works those out for itself.
 
 ## What is in the way
 
-1. **nplay finds albums by full path.** That works only where the folders sit in
-   the same place. From ndisc 0.27.0 the file also has a folder name and the path
-   inside it, but nplay doesn't use them yet.
+1. **Solved in nplay 0.14.0: albums were found by full path.** Now nplay also
+   looks for the path *inside* the library folder, in whichever of its own folders
+   has it. Nobody has to say which folder is which: `Artist/Album` is evidence
+   enough, and where two albums fit, nplay picks neither.
    **Folders differ in more than where they are.** Bob's Mac has its own set: music,
    mixes and an Apple Music library on an external drive, each with its own clip
    folders. So each device says where its named folders are, in its own
    `roots.json`, and a name it doesn't have means "not on this device". **Names
-   need not match between devices** (decided 2027-01-01): the one receiving says
-   which of its folders is meant.
-   A matching name is only a suggestion to confirm: Alice and Bob both have a
-   `music`, with different music in it.
+   need not match between devices** (decided 2027-01-01). Nor does a matching name
+   prove anything: Alice and Bob both have a `music`, with different music in it.
    **Helped by (agreed 2027-01-01):** a copy of every computer's `roots.json` in
    the private synced folder, named for the computer. Then each layout can be
    looked up from any of them. It is a copy to read, not one the apps use: each
    app keeps reading its own computer's file.
-2. **nplay shows only albums it has files for.** It uses ndisc's file to label
-   its own albums and ignores the rest. A phone needs the reverse.
-3. **The file has no covers, and leaves out releases without a folder**, such as a
-   record that was never ripped. Showing the *whole* discography needs both.
+2. **Solved in nplay 0.14.0: only albums with files were shown.** The rest can now
+   be shown as not on this device.
+3. **The file has no covers.** On a device without the folders, a release that
+   isn't there has only its title. Releases with no folder at all are in the file
+   from ndisc 0.28.0.
 4. **A drive that isn't plugged in looks like missing music.** Its releases must
    show as "not here now", never as removed, and nothing may be deleted elsewhere
    because of it.
@@ -156,9 +156,9 @@ Steps 1 to 4 are useful on the computers, with or without a phone.
    0.27.0.* It has the year, each release's folder name and inner path, an
    identifier for the discography, and a date that moves only when the contents
    change. Only added to: today's readers keep working.
-2. **See it all, play what's here** (nplay). Find albums by folder name and inner
-   path, and show releases without files, marked as not on this device. ndisc adds
-   the releases that have no folder.
+2. **See it all, play what's here** (nplay). *Built 2027-01-01, nplay 0.14.0 and
+   ndisc 0.28.0.* Albums are found by the path inside their folder, and releases
+   without music here can be shown, marked as not on this device.
 3. **Playlists by name** (nplay), as stars already are. Keep the old list as it
    was.
 4. **Save and load "my listening"** (nplay): stars, tracklists and playlists in
