@@ -192,8 +192,9 @@ Steps 1 to 4 are useful on the computers, with or without a phone.
    Pause and play work from the lock screen on both. **Up to Android 12 the lock
    screen takes its buttons from the notification**, so each needs an icon: the
    test app had none at first, and showed no button there.
-   Not tried: headphone buttons,
-   other makes of phone, and iOS.
+   Play and pause work from Bluetooth headphones too (OxygenOS). Their next and
+   previous presses arrive, but a player has to say what they do. Not tried: other
+   makes of phone, and iOS.
 6. **nplay on the phone, receiving only**: the discography, small covers and a
    few albums.
 7. **The phone sends back** its stars and playlists.
