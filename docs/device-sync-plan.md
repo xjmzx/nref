@@ -1,0 +1,247 @@
+# ndisc to nplay, and nplay to nplay: the device sync plan
+
+Started 2027-01-01. **A plan: nothing in "Steps" is built.** Items marked
+*proposed* are suggestions not yet agreed. This note is about moving data between
+devices. What the phone player should be like is in ndisc's
+[`player-design-2026-09-30.md`](https://github.com/xjmzx/ndisc/blob/main/schema/player-design-2026-09-30.md),
+and how two sets of tracklist marks are merged is in nplay's
+[`ndj-sync-design-2026-12-29.md`](https://github.com/xjmzx/nplay/blob/main/docs/ndj-sync-design-2026-12-29.md).
+
+## The goal
+
+nplay on a phone that:
+
+1. shows the whole discography, as ndisc has it;
+2. plays the part of it that is on the phone;
+3. can take a newer update from ndisc, or from another nplay that has one.
+
+## The devices
+
+| Device | Its discography | Its part |
+|---|---|---|
+| Main computer | The main one, edited here | Source |
+| Backup computer | A copy of the main one | Receives only, never publishes |
+| Mac | Its own | Separate |
+| Windows | Its own | Separate |
+| Phone (not built) | Reads one; *proposed:* the main one | Receives the discography, adds its own stars and playlists |
+
+Agreed 2027-01-01: the main computer to the backup is one-way, and the Mac and
+Windows are treated as different people, each with their own discography.
+
+## Two kinds of sync
+
+They need different rules, so they are kept apart.
+
+| | ndisc → nplay | nplay ↔ nplay |
+|---|---|---|
+| **Carries** | The discography: releases, labels, collections, cover marks | What the listener did: stars, mix tracklists, playlists |
+| **Direction** | One way. nplay never changes it | Both ways |
+| **Two versions** | The newer replaces the older, whole | Merged item by item |
+| **If lost** | ndisc writes it again | Gone: no scan brings it back |
+
+**"The newest device wins" is right for the first and wrong for the second.** A
+phone with one new star would otherwise erase an evening of marking on the
+computer.
+
+**Getting the discography from another nplay (proposed).** An nplay may pass on
+the copy it holds, unchanged and still carrying ndisc's own date. The receiver
+takes it only if it comes from the same discography and is newer. So a phone can
+catch up from any device that is ahead, and ndisc is still the only writer. Two
+different discographies are never merged this way.
+
+**What never travels:** file paths, database row numbers, and whether a track is
+owned. Each device works those out for itself.
+
+**The music** is copied separately, as now. The phone holds a chosen handful.
+
+## Where it stands
+
+| Piece | State on 2027-01-01 |
+|---|---|
+| ndisc writes the discography as a file (`catalogue.json`, about 0.5 MB) | Works |
+| nplay shows its labels, collections and colours | Works, on the same computer |
+| Copy everything to a second computer and open it there | Worked once, by hand, where the music folders have the same paths |
+| Stars kept by name, with the time of the last change | Built in nplay 0.10.0 |
+| Mix tracklists as plain files | Built in nplay 0.9.0 |
+| Merging two sets of marks | Designed, not built |
+| Playlists | Stored by file path, so they can't travel yet |
+| nplay on a phone | Not started |
+| A reader that shows more than one discography | Not started; the releases it needs are published |
+
+## What is in the way
+
+1. **The discography file finds albums by full path.** That works only where the
+   folders sit in the same place. `bpm.json` already does it better: a folder
+   name and the path inside it.
+   **Folders differ in more than where they are.** The Mac has its own set: music,
+   mixes and an Apple Music library on an external drive, each with its own clip
+   folders. So each device says where its named folders are, in its own
+   `roots.json`, and a name it doesn't have means "not on this device".
+   **Helped by (agreed 2027-01-01):** a copy of every computer's `roots.json` in
+   the private synced folder, named for the computer. Then each layout can be
+   looked up from any of them. It is a copy to read, not one the apps use: each
+   app keeps reading its own computer's file. It doesn't replace step 1, as the
+   discography file still holds full paths.
+2. **nplay shows only albums it has files for.** It uses ndisc's file to label
+   its own albums and ignores the rest. A phone needs the reverse.
+3. **The file has no year, no covers, and doesn't say whose discography it is.**
+   Without the last, a device can't tell a newer copy from a different one.
+4. **A drive that isn't plugged in looks like missing music.** Its releases must
+   show as "not here now", never as removed, and nothing may be deleted elsewhere
+   because of it.
+5. **A release's number is its row in one ndisc database.** The same number means
+   another release on the Mac. It identifies a release only together with the
+   discography it came from.
+6. **The music copy can undo a mark.** Tracklists sit beside the audio, and the
+   backup copy replaces whatever differs. Marks made on a receiving device need
+   to come back before the next copy. (The backup keeps what it replaces.)
+
+7. **The desktop app assumes a desktop.** nplay finds the shared files through the
+   home folder, which a phone app doesn't have. It expects to read any folder,
+   which a phone allows only for folders the user picks.
+
+## What a phone build needs
+
+| | Android | iOS |
+|---|---|---|
+| **Built on** | The main computer | The Mac only: it needs Xcode |
+| **Already there** | The Android SDK; nview, built with Capacitor | nview, built with Capacitor |
+| **Missing for Tauri** | The NDK, and Rust's Android targets | Rust's iOS targets, if the Mac lacks them (not checked) |
+| **Signing** | A key of our own. Losing it means no updates to the installed app, so it needs a backup | An Apple developer identity. With a free one the app stops after a week and has to be installed again |
+| **Music folders** | The user picks a folder | The app's own folder, shown in Files |
+| **Playing with the screen locked** | A foreground media service, with lock-screen controls | The background audio mode, with lock-screen controls |
+
+**The main choice is Tauri or Capacitor.** Tauri could reuse nplay's Rust: reading
+tags, the library and the audio decoding. Whether its sound output works well on
+a phone, and in the background, is untested. Capacitor is known from nview, but
+the playing would be written again. Step 5 is there to settle this.
+
+## How it could travel
+
+| | For | Against |
+|---|---|---|
+| **A folder of files**, copied like the music | Needs no key and no server; works today | Someone has to copy it |
+| **Over the home network** | No copying by hand | Only at home; each app needs to find and trust the other |
+| **Relay, encrypted** (kind 30078) | Works anywhere; suits small things such as stars | nplay needs a key; one event holds about 64 KB, so not the discography |
+| **Read the published releases** (kind 31237) | Exists, and nview reads it | Public, so locked releases, unpublished ones and collections are missing |
+
+**Proposed: the folder first.** Settle what is in the files and how they merge,
+and any of the others can carry the same files later.
+
+## Steps (proposed)
+
+Steps 1 to 4 are useful on the computers, with or without a phone.
+
+1. **Make the discography file portable** (ndisc). Add the year, each release's
+   folder name and inner path, and an identifier for the discography. Only add:
+   today's readers keep working.
+2. **See it all, play what's here** (nplay). Show releases without files, marked
+   as not on this device.
+3. **Playlists by name** (nplay), as stars already are. Keep the old list as it
+   was.
+4. **Save and load "my listening"** (nplay): stars, tracklists and playlists in
+   one file, merged on loading. The merge comes first, with tests, as it is the
+   part that can lose work.
+5. **A bare phone test** (Android first): one file, playing with the screen
+   locked. It doesn't depend on steps 1 to 4. It decides what the phone app is
+   built with, so it is worth doing early.
+6. **nplay on the phone, receiving only**: the discography, small covers and a
+   few albums.
+7. **The phone sends back** its stars and playlists.
+8. **Without copying by hand**: the home network or the relay. Then iOS.
+
+## Two discographies, and who can read them
+
+Raised 2027-01-01, as an exploration beside the sync and not a part of it. Two
+discographies, each under its own key, are already online. A website or a phone
+could show either one, or compare them.
+
+**What is published** (counted on our relay, 2027-01-01; Windows left aside):
+
+| | Main | Mac |
+|---|---|---|
+| Releases | 2,063 | 1,483 |
+| Name Apple Music as a source | 695 | 1,325 |
+| Name Bandcamp as a source | 147 | 137 |
+| Name no source | 602 | 19 |
+
+**574 albums are in both**, by artist and title. 1,489 are only in the main one
+and 909 only in the Mac's. Different spellings are missed, so the true overlap is
+somewhat larger.
+
+- **The Mac's is the Apple Music discography**, as intended: nine in ten.
+- **The main one isn't Bandcamp's yet.** More of it names Apple Music than
+  Bandcamp, and Record Store comes second with 434. "The main collection, from
+  everywhere" describes it better, unless its Apple Music releases move out.
+
+**What works today**
+
+- Every release says whose it is, and most name their sources. So "what is on
+  Bandcamp", "in both" and "only here" can all be answered from the relay, with
+  no change to what is published.
+- A glmps page for a single release looks up whoever published it.
+
+**What doesn't**
+
+- glmps and nview have one owner's key written into the code. Their lists, labels
+  and feed all follow it.
+- ndisc's collections aren't published. A reader can group by source, but not by
+  collection.
+- Nothing published ties the two entries for one album together. A reader has to
+  match names, or ndisc would have to publish its shared album key.
+
+**A small first step (proposed):** give one reader a list of two owners instead
+of one, and a switch: main, Mac, both. "Both" draws an album once and says who has
+it. It only reads, so nothing can be lost, and it tests the matching that a phone
+showing more than one discography would need. The two glmps sites could then open
+on a different one each.
+
+**To decide**
+
+- Are the discographies divided by *where the music came from* or by *which
+  computer holds it*? Today it is the second. The first would mean moving
+  releases between keys, and publishing them again.
+- A switch between discographies shows publicly that one person holds both keys.
+  Is that wanted?
+- Should collections be published? That is a contract change, and a locked
+  collection must stay out of it.
+
+## Questions
+
+**To answer before step 1**
+
+- **Whose discography does the phone show?** *Proposed:* one at a time, the main
+  one first. Showing several comes later: see "Two discographies".
+- **Must folder names match between devices?** The same kind of folder may have a
+  different name on each. *Proposed:* no. The name only has to be unique within
+  one discography, and the receiving device says which of its folders it means.
+- **Do your stars cross between the Mac, Windows and the main computer?** Their
+  discographies stay separate, but stars and tracklists go by name, so they could
+  be shared without mixing the rest. Or the devices stay entirely separate.
+
+**To answer before step 6**
+
+- **Is the phone app nplay itself, or a smaller one beside it?** The goal above
+  says nplay. The player note leans to something simpler than the desktop app,
+  and leaves open adding it to nview.
+- **What puts albums on the phone?** *Proposed:* a collection in ndisc, such as
+  "On the phone".
+- **Small covers:** sent with the files, or fetched from Blossom? Only published
+  releases have one there.
+
+**To answer before step 8**
+
+- **May nplay hold a key?** It never has. Copying files needs none.
+- **How would a phone use it?** Phones sign only through the remote signer, which
+  never gives the key out. The tracklist design needs a secret that every device
+  can have.
+- **Can the clocks be trusted?** "The latest change wins" depends on each
+  device's clock. For a star the worst case is one click. Tracklists ask instead.
+- **How often is anything changed on two devices?** If hardly ever, step 7 may be
+  enough.
+
+## Keeping this up to date
+
+Change a row in "Where it stands" when a step is built, and move an answered
+question into the text with its date. When a decision changes direction, add a
+note under `history/portability/`.

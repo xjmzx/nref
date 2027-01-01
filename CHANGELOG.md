@@ -3,6 +3,12 @@
 No wire contract: nref reads the public NIPs and kind registry and publishes
 nothing.
 
+## Unreleased
+
+- **Portability, three more notes:** opening the whole set-up on a second computer,
+  the plan for syncing ndisc to nplay and nplay to nplay, and reading two
+  discographies side by side. The plan itself is in `docs/device-sync-plan.md`.
+
 ## 0.3.0 — 2026-12-29
 
 - **History covers all four contracts**: `labels.v1`, the list of record labels
