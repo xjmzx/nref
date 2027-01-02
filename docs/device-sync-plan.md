@@ -1,10 +1,9 @@
 # ndisc to nplay, and nplay to nplay: the device sync plan
 
-Started 2027-01-01. **Steps 1 to 5 are done. Steps 6 and 7, nplay on an Android
-phone, are built but not released. Step 8, syncing without copying files by
-hand, is planned below and not started.** Items marked
-*proposed* are suggestions not yet agreed. This note is about moving data between
-devices. What the phone player should be like is in ndisc's
+Started 2027-01-01. **Steps 1 to 8 are done for Android (nplay 0.21.0). The phone
+app is not released: it has to be built. iOS is next, and needs a plan of its
+own.** Items marked *proposed* are suggestions not yet agreed. This note is about
+moving data between devices. What the phone player should be like is in ndisc's
 [`player-design-2026-09-30.md`](https://github.com/xjmzx/ndisc/blob/main/schema/player-design-2026-09-30.md),
 and how two sets of tracklist marks are merged is in nplay's
 [`ndj-sync-design-2026-12-29.md`](https://github.com/xjmzx/nplay/blob/main/docs/ndj-sync-design-2026-12-29.md).
@@ -71,7 +70,8 @@ different discographies are never merged this way.
 **What never travels:** file paths, database row numbers, and whether a track is
 owned. Each device works those out for itself.
 
-**The music** is copied separately, as now. The phone holds a chosen handful.
+**The music** goes its own way. The phone holds a chosen handful, put there by
+step 8.
 
 ## Where it stands
 
@@ -86,8 +86,8 @@ owned. Each device works those out for itself.
 | Merging two sets of marks | Built in nplay 0.16.0, with a file to save and load. Tried between two sets of folders on one computer, and loaded on a phone |
 | Playlists that find their tracks by name | Built in nplay 0.15.0 |
 | Playing on a phone with the screen off | Tried 2027-01-02 on two OnePlus phones, one with LineageOS and one with OnePlus's own system, with a bare test app: works |
-| nplay on a phone | Built for Android, not released. On a phone it shows the discography with covers and collections, and has loaded stars and tracklists. Still to try there: the next track with the screen off, and sending back |
-| Syncing without copying by hand | Planned: see "Step 8: a Phone window in nplay" |
+| nplay on a phone | Built for Android, not released. From nplay 0.21.0 it has a layout of its own, with the discography apart from the music that is there |
+| Syncing without copying by hand | Built in nplay 0.18.0 to 0.21.0, over a cable or home Wi-Fi: see "Step 8: a Phone window in nplay" |
 | A reader that shows more than one discography | Not started; the releases it needs are published |
 
 ## What is in the way
@@ -124,9 +124,10 @@ owned. Each device works those out for itself.
 7. **Solved for Android: the desktop app assumes a desktop.** On a phone the shared
    files, tracklists and playlists are in nplay's own folder. Music is read from
    the phone's music folder.
-8. **An album can show twice.** Albums are matched by folder name, so one copied to
-   the phone under another name appears as an album there and again as not on this
-   device. *Proposed:* match by artist and album name as well.
+8. **An album can show twice.** Albums are matched by folder name. Those that nplay
+   puts on the phone keep theirs, but one copied by hand under another name appears
+   as an album there and again in the discography, and the Phone window would copy
+   it again. *Proposed:* match by artist and album name as well.
 
 ## What a phone build needs
 
@@ -136,7 +137,7 @@ owned. Each device works those out for itself.
 | **Already there** | The Android SDK; nview, built with Capacitor | nview, built with Capacitor |
 | **Also needed for Tauri** | The NDK, Rust's Android targets and Java 21 (all there since 2027-01-02) | Rust's iOS targets, if the Mac lacks them (not checked) |
 | **Signing** | A key of our own. Losing it means no updates to the installed app, so it needs a backup | An Apple developer identity. With a free one the app stops after a week and has to be installed again |
-| **Music folders** | The user picks a folder | The app's own folder, shown in Files |
+| **Music folders** | The phone's `Music` folder is read, and synced music goes into nplay's own folder | The app's own folder, shown in Files |
 | **Playing with the screen locked** | A foreground media service, with lock-screen controls | The background audio mode, with lock-screen controls |
 
 **The main choice was Tauri or Capacitor** (decided below: Tauri). Tauri could reuse nplay's Rust: reading
@@ -172,8 +173,8 @@ is the same on every device.
 | | For | Against |
 |---|---|---|
 | **A folder of files**, copied like the music | Needs no key and no server; works today | Someone has to copy it |
-| **A cable** (step 8, first) | Needs no pairing and no network; the phone opens as a folder on Linux | The cable; a Mac doesn't open Android phones by itself |
-| **Over the home network** (step 8, after the cable) | No copying by hand; no account and no server; big enough for covers and albums | Only at home, with nplay open on both; each app needs to find and trust the other |
+| **A cable** (step 8, built) | Needs no pairing and no network; the phone opens as a folder on Linux | The cable; a Mac doesn't open Android phones by itself |
+| **Over the home network** (step 8, built) | No copying by hand; no account and no server; big enough for covers and albums | Only at home, with nplay open on both |
 | **A cloud drive** | Works anywhere; little to build | Files are still saved and loaded by hand, and everything goes up to the internet and back |
 | **Bluetooth** | Needs no network | Slow for covers and albums, and a lot to build |
 | **Relay, encrypted** (kind 30078) | Works anywhere; suits small things such as stars | nplay needs a key; one event holds about 64 KB, so not the discography |
@@ -184,9 +185,9 @@ they merge. Another way only has to carry the same files.
 
 ## Step 8: a Phone window in nplay
 
-**Direction agreed 2027-01-02:** the phone is managed from nplay on the computer, in
-a window of its own. That window decides *what* is on the phone. A cable or the home
-Wi-Fi only carries it, the cable first. The details below are *proposed*.
+**Built 2027-01-02** (nplay 0.18.0 to 0.20.1). The phone is managed from nplay on the
+computer, in a window of its own. That window decides *what* is on the phone. A
+cable or the home Wi-Fi only carries it, and a connected cable is used first.
 
 What has to move:
 
@@ -206,12 +207,12 @@ What has to move:
 | **The phone itself** | Handy for removing an album when space runs low | A small screen, and it doesn't have the music to choose from |
 
 ndisc can still help: a collection there, such as "On the phone", is one way of
-choosing.
+choosing. The phone follows it from then on.
 
 ### How it is used
 
-1. **Put on phone** is offered on a release, and later on a track, a playlist or a
-   collection.
+1. Find a release, track, playlist or collection in the Phone window, or press
+   **Put on phone** on a cover in Home.
 2. The Phone window lists what is on the phone, what will be added and what will be
    removed, and how much space that leaves.
 3. Nothing moves until **Sync** is pressed. The same press carries stars,
@@ -221,11 +222,25 @@ So "sync everything" and "only add or remove" are one window. It is a button, no
 something in the background: easier to trust, and phones stop background work
 anyway.
 
+**Over Wi-Fi, the first time:**
+
+1. Open **Sync** in nplay on the phone. It shows a code.
+2. Open **Phone** in nplay on the computer, and type the code there.
+
+After that, opening both windows is enough. Either side can forget the other. The
+phone listens only while its Sync window is open.
+
 ### Rules
 
 - **Removing only ever removes the phone's copy**, never the computer's.
-- **nplay removes only music it put there itself**, unless told otherwise. So it
-  keeps a list on the phone of what it added.
+- **nplay removes only music it put there itself.** It keeps a list on the phone of
+  what it added. Music copied by hand is shown and left alone.
+- **Synced music has a folder of its own**, `Android/media/uk.fizx.nplay/Music`, over
+  the cable as well. Android lets nplay on the phone manage no other. Other players
+  see the music too. **Uninstalling nplay on the phone deletes it.**
+- **A playlist or collection is followed.** When it changes, the window shows what
+  will be added and removed. One that can't be found on the computer, or is on a
+  drive that isn't connected, keeps its music on the phone.
 - **Albums keep their folder names**, so they match the discography and show once.
 - **An album wanted twice is kept until nobody wants it.** If a playlist and a
   collection both bring a track, dropping one leaves it there.
@@ -233,8 +248,8 @@ anyway.
 - **The same merging as now** for stars, tracklists and playlists. Nothing is
   deleted because the other side lacks it, what is replaced is kept, and nplay asks
   only what it can't decide, on the computer.
-- **All or nothing, for each album and each file.** If the connection drops, what
-  was half copied is not shown, and the next Sync finishes it.
+- **All or nothing, for each file.** If the connection drops, no broken track is left
+  behind, and the next Sync finishes the album.
 - **One person's devices only.** Both must hold the same discography.
 - **Saving to a file stays**, for when neither way is at hand.
 - **What never travels** stays as above: no file paths, row numbers or ownership.
@@ -243,49 +258,57 @@ anyway.
 
 | | Cable | Home Wi-Fi |
 |---|---|---|
-| **Trust** | Whoever holds the unlocked phone | Paired once with a code; everything encrypted, and only a paired device gets an answer |
-| **Works from** | Linux opens the phone as a folder. Windows does something similar (not tried). **A Mac doesn't open Android phones by itself** | Any computer, and an iPhone too |
+| **Trust** | Whoever holds the unlocked phone | Paired once with a code; everything encrypted, and only a paired computer gets an answer |
+| **Works from** | Linux only. **A Mac doesn't open Android phones by itself** | Any computer, in principle. Tried from Linux only |
 | **Needs on the phone** | The phone unlocked and set to share files. nplay takes in what arrived when it is next opened | nplay's Sync window open |
-| **Nostr key** | None | None: pairing makes a secret of its own |
+| **Nostr key** | None | None: pairing makes keys of its own |
 
-### In small steps, stopping after each
+### How it was built, and tried
 
-| | What | Done when |
-|---|---|---|
-| **8a** | The Phone window over the cable: see what is there, add and remove releases | An album added there plays on the phone and shows once, and removing it leaves everything else alone |
-| **8b** | The same Sync carries stars, tracklists, playlists and the discography | A star made on each side is on both after one press, and a second press changes nothing |
-| **8c** | Choosing by playlist, collection or single track | A changed playlist or collection shows as what will be added and removed |
-| **8d** | The same window over the home Wi-Fi | It does all of the above without the cable |
+| | What | Built in | Tried |
+|---|---|---|---|
+| **8a** | See what is on the phone, add and remove releases over the cable | nplay 0.18.0 | On a phone: the copies were identical, showed once, and were removed without touching the 168 files already there |
+| **8b** | The same Sync carries stars, tracklists, playlists and the discography | nplay 0.18.0 | Both ways on an emulator, and stars and the discography on a phone |
+| **8c** | Choosing by playlist, collection or single track | nplay 0.19.0 | All of it on test data. On a phone, a playlist and a track were copied over the cable and arrived identical. Still to try there: a collection, changing or dropping a playlist, and any of it over Wi-Fi |
+| **8d** | The same window over home Wi-Fi | nplay 0.20.0 | On a phone: two releases of about 1.5 GB together were added, one was played, and one removed. Stopping halfway and carrying on was tried on an emulator |
 
-Then iOS, with a plan of its own.
+**Not tried:** a Mac or Windows computer, two computers managing one phone, and
+pulling the cable out on purpose.
 
-### What could get in the way
+### What we found
 
-- **The cable's way of copying can be fussy** (MTP). One Linux computer showed the
-  phone's storage and music as a folder on 2027-01-02, and nothing was written. To
-  try before 8a: adding an album, stopping halfway, and removing it.
-- **A place both can reach** (8b). nplay's own folder on the phone isn't shown over
-  the cable. Its files need a second place that the computer can write and nplay can
-  read. To try before 8b.
-- **The computer's firewall** (8d). Tried on 2027-01-02, with a VPN on: it dropped a
-  connection from the phone, while one from the computer to the phone worked. So
-  the phone waits and the computer connects, and nobody has to open their firewall.
-- **Finding each other on the network** (8d). A router may give a device a new
-  address, and guest Wi-Fi often keeps devices apart. The phone can announce itself
-  while its Sync window is open, with typing its address as a way out. Not tried.
+- **The cable works, at 20 to 25 MB a second.** A copy that is cut off can leave half
+  a file under its real name. So nplay copies under another name, and renames the
+  file once it is whole.
+- **Android keeps an app out of most folders.** nplay can read the phone's `Music`,
+  but can't write a list or a cover there. Its own folder under `Android/media` needs
+  no permission, and is visible over the cable too. That is where the two nplays
+  leave files for each other.
+- **The computer's firewall turns the phone away**, while a connection from the
+  computer to the phone works, also with a VPN on. So the phone waits and the
+  computer connects. Nobody has to open their firewall.
+- **The computer finds the phone by looking through its own home network**, which
+  took 3 seconds. Nothing has to be announced. Guest Wi-Fi that keeps devices apart
+  would prevent it (not tried).
+- **The code is typed, not scanned**, so no camera permission is needed. It is short,
+  so it works once, and a new one is made after five wrong tries. What proves who is
+  who afterwards is a pair of keys, not the code.
+- **The whole discography hides the music that is there.** 17 albums were lost among
+  about 2,100 covers. So on a phone the discography is a view of its own, from nplay
+  0.21.0.
 
 ### To decide later
 
-- **How does the phone take the pairing code?** (8d) Scanning a picture needs the
-  camera permission. A typed code needs none, but a short one can be guessed, so it
-  needs a pairing method made for short codes.
-- **Smaller copies for the phone?** FLAC goes over as it is at first.
-- **Two computers?** *Proposed:* one computer manages a phone at first.
+- **Asking for a release from the phone?** *Proposed:* tap one in the discography
+  there, and the computer lists it under "To add" at the next Sync.
+- **Smaller copies for the phone?** FLAC goes over as it is.
+- **Two computers?** A phone can be paired with more than one. *Proposed:* only one
+  manages its music for now.
 
 ## Steps
 
-Steps 1 to 4 are useful on the computers, with or without a phone. Steps 1 to 7 are
-built, and step 8 is proposed.
+Steps 1 to 4 are useful on the computers, with or without a phone. All eight are
+built, for Android.
 
 1. **Make the discography file portable** (ndisc). *Built 2027-01-01, ndisc
    0.27.0.* It has the year, each release's folder name and inner path, an
@@ -329,9 +352,12 @@ built, and step 8 is proposed.
 7. **The phone sends back** its stars, tracklists and playlists. *Built 2027-01-02,
    not released.* It saves the same "my listening" file. Tried in an emulator: the
    file was then compared with a copy of a real library, and showed exactly the
-   changes made. Still to try on a phone.
+   changes made. Step 8 does the same without a file to carry.
 8. **Without copying by hand**: a Phone window in nplay on the computer, over the
-   cable and then the home network, in the small steps above. Then iOS.
+   cable and the home network. *Built 2027-01-02, nplay 0.18.0 to 0.21.0; the phone
+   app is not released.* See above.
+9. **iOS.** Not planned yet. It is built on the Mac, and needs another player behind
+   it. The cable won't serve there, but the Wi-Fi way should.
 
 ## Two discographies, and who can read them
 
@@ -396,18 +422,18 @@ on a different one each.
 
 ## Questions
 
-**Answered by step 6 (2027-01-02)**
+**Answered by steps 6 and 8 (2027-01-02)**
 
 - **The phone is Alice's.** Looking at Bob's from it comes later: see "Two
   discographies".
 - **The phone app is nplay itself**, not a smaller one beside it.
 - **Small covers are sent with the files**, not fetched from Blossom, which has
   only the published ones.
+- **Albums are put on the phone from nplay on the computer**: one at a time, or by a
+  playlist, or by a collection made in ndisc.
 
 **Still open**
 
-- **What puts albums on the phone?** They are copied by hand for now. In 8a they are
-  chosen in nplay, and in 8c a collection in ndisc can choose them too.
 - **Is the relay wanted later**, for stars while away from home? Then nplay would
   need a key, which it has never had. Phones sign only through the remote signer,
   which never gives the key out, and the tracklist design needs a secret that every
