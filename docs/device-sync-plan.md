@@ -1,8 +1,8 @@
 # ndisc to nplay, and nplay to nplay: the device sync plan
 
 Started 2027-01-01. **Steps 1 to 8 are done for Android (nplay 0.21.0). The phone
-app is not released: it has to be built. iOS is next, and needs a plan of its
-own.** Items marked *proposed* are suggestions not yet agreed. This note is about
+app is not released: it has to be built. iOS is next: see "Step 9: nplay on an
+iPhone".** Items marked *proposed* are suggestions not yet agreed. This note is about
 moving data between devices. What the phone player should be like is in ndisc's
 [`player-design-2026-09-30.md`](https://github.com/xjmzx/ndisc/blob/main/schema/player-design-2026-09-30.md),
 and how two sets of tracklist marks are merged is in nplay's
@@ -34,6 +34,7 @@ anywhere.
 | Backup computer (Linux) | Alice | A copy. Receives only, never publishes |
 | Mac | Bob | His discography is edited here |
 | Phone (Android) | Alice | Receives the discography, adds its own stars and playlists |
+| iPhone (planned) | Bob | *Proposed:* the same, from the Mac |
 
 Windows has a third, small discography and is left aside for now.
 
@@ -85,7 +86,7 @@ step 8.
 | Mix tracklists as plain files | Built in nplay 0.9.0 |
 | Merging two sets of marks | Built in nplay 0.16.0, with a file to save and load. Tried between two sets of folders on one computer, and loaded on a phone |
 | Playlists that find their tracks by name | Built in nplay 0.15.0 |
-| Playing on a phone with the screen off | Tried 2027-01-02 on two OnePlus phones, one with LineageOS and one with OnePlus's own system, with a bare test app: works |
+| Playing on a phone with the screen off | Tried 2027-01-02 on two OnePlus phones, one with LineageOS and one with OnePlus's own system, with a bare test app: works. The same on an iPhone on 2027-01-03 |
 | nplay on a phone | Built for Android, not released. From nplay 0.21.0 it has a layout of its own, with the discography apart from the music that is there |
 | Syncing without copying by hand | Built in nplay 0.18.0 to 0.21.0, over a cable or home Wi-Fi: see "Step 8: a Phone window in nplay" |
 | A reader that shows more than one discography | Not started; the releases it needs are published |
@@ -135,8 +136,8 @@ step 8.
 |---|---|---|
 | **Built on** | The main computer | The Mac only: it needs Xcode |
 | **Already there** | The Android SDK; nview, built with Capacitor | nview, built with Capacitor |
-| **Also needed for Tauri** | The NDK, Rust's Android targets and Java 21 (all there since 2027-01-02) | Rust's iOS targets, if the Mac lacks them (not checked) |
-| **Signing** | A key of our own. Losing it means no updates to the installed app, so it needs a backup | An Apple developer identity. With a free one the app stops after a week and has to be installed again |
+| **Also needed for Tauri** | The NDK, Rust's Android targets and Java 21 (all there since 2027-01-02) | Rust's iOS targets. The Mac has Xcode but not these (checked 2027-01-02) |
+| **Signing** | A key of our own. Losing it means no updates to the installed app, so it needs a backup | An Apple developer identity. With a free one the app stops after a week. The Mac's lasts a year at a time |
 | **Music folders** | The phone's `Music` folder is read, and synced music goes into nplay's own folder | The app's own folder, shown in Files |
 | **Playing with the screen locked** | A foreground media service, with lock-screen controls | The background audio mode, with lock-screen controls |
 
@@ -305,6 +306,82 @@ pulling the cable out on purpose.
 - **Two computers?** A phone can be paired with more than one. *Proposed:* only one
   manages its music for now.
 
+## Step 9: nplay on an iPhone
+
+**Proposed 2027-01-03.** nplay itself, as on Android: the same window, the same Rust,
+and iOS's own player behind it. It is built on the Mac and put on the phone from there.
+An App Store or TestFlight version isn't part of this.
+
+### What the playback test showed
+
+A bare app with six tracks, on an iPhone 13 with iOS 27.2:
+
+- **It played on with the screen locked** for 46 minutes, and went to the next track by
+  itself five times.
+- **AAC, Apple Lossless, MP3 and FLAC** (44.1 and 192 kHz) all play. Those are nearly
+  everything in Bob's library, where three tracks in four are `.m4a`.
+- **The lock screen's buttons and its slider work.**
+- **Each change of track cost 0.2 to 0.4 seconds.** The formats differed each time, which
+  may be part of it. It would be heard in a mix that is split into tracks.
+- **Pressing next to a 192 kHz FLAC took 1 to 2 seconds** to sound.
+
+Not tried: headphone buttons, headphones being switched off, a phone call, and a
+different cover for each track.
+
+### What differs from Android
+
+| | Android | iPhone |
+|---|---|---|
+| **The player** | `Player.kt` | A new one in Swift, answering the same requests from the window |
+| **Music put there by the computer** | `Android/media/uk.fizx.nplay/Music` | A folder inside nplay's own. Kept out of the phone's backup, as the computer has it all |
+| **Music put there by hand** | The phone's `Music` folder | nplay's folder, reached from Files on the phone or from the Finder over a cable |
+| **Saving and loading a file** | A place the user picks, written by nplay | iOS's own windows for it, which work another way: `fetch` and `deliver` need a version of their own |
+| **Keeping clear of the clock and the screen's edges** | `MainActivity.kt` | To be done again |
+| **Sync over a cable** | From Linux | No. Wi-Fi only |
+| **Free space** | Asked of the system | The same way as on a Mac; an app there may not run `df` |
+
+**iOS can move an app's folder when the app is updated.** nplay finds tracks by their full
+path, and on a phone it also files tracklists under it. So an update could leave the
+library pointing at nothing, and tracklists without their tracks. On an iPhone those paths
+have to start from nplay's own folder instead. This comes before anything is kept there
+that matters.
+
+**nplay knows a phone by the word "Android"**, in the window and in about fifteen places
+in the Rust. Those become "a phone" where both do the same. What the two sides say to each other
+over Wi-Fi stays as it is, so an iPhone needs nothing new from the computer, and Alice's
+phone notices nothing.
+
+### In parts
+
+| | What | Done when |
+|---|---|---|
+| **9a** | nplay opens on the iPhone, clear of the edges, and finds a few albums copied there by hand | They show with the right names and covers, and still do after an update |
+| **9b** | The player: the whole play order, the next track made ready early, lock screen and covers | The playback test is passed again by nplay, and two tracks of one album follow on without a gap that can be heard |
+| **9c** | Discography, stars, tracklists and playlists: loaded from a file, and saved to one | A file from the Mac loads there, and what was changed on the phone comes back |
+| **9d** | Sync over Wi-Fi with the Mac | A release is added, played and removed, and stars go both ways |
+
+9b can be built beside 9a. 9d has never been tried from a Mac, with any phone. **macOS
+asks whether nplay may reach devices on the home network**, and nplay there doesn't yet
+say what it wants that for, which Apple asks of an app. A firewall on the Mac may ask as
+well, so a first try that finds nothing may only be waiting for an answer. The iPhone
+needs no such permission, as it waits and the computer connects.
+
+### Rules
+
+- **The rules of step 8 hold**, above all that removing only ever removes the phone's copy.
+- **The iPhone holds Bob's discography**, as it syncs with the Mac.
+- **Nothing changes on Android or Linux.** Whatever both phones share is tried on Android
+  again before a release.
+- **One version number** for all of them, as now.
+
+### To decide
+
+- **Which screens?** *Proposed:* the iPhone first. An iPad has the room for more of the
+  desktop's layout, and can wait.
+- **Who works on what, and when?** 9a touches the same lines as Android. *Proposed:* on a
+  branch, brought into `main` a part at a time, while Alice isn't changing them.
+- **Videos?** Bob has 27. *Proposed:* only their sound at first, if Android does no more.
+
 ## Steps
 
 Steps 1 to 4 are useful on the computers, with or without a phone. All eight are
@@ -337,6 +414,7 @@ built, for Android.
    |---|---|---|---|
    | LineageOS, Android 15 | 11:23 | 11:23 | 11 ms behind |
    | OxygenOS 12.1, Android 12 | 35:19 | 35:19 | 14 ms behind |
+   | iPhone 13, iOS 27.2 (2027-01-03) | 46:38 | all of it, over six tracks | 16 ms behind |
 
    OxygenOS was the harder test, as it is known for closing apps to save battery.
    Pause and play work from the lock screen on both. **Up to Android 12 the lock
@@ -344,7 +422,7 @@ built, for Android.
    test app had none at first, and showed no button there.
    Play and pause work from Bluetooth headphones too (OxygenOS). Their next and
    previous presses arrive, but a player has to say what they do. Not tried: other
-   makes of phone, and iOS.
+   makes of phone, and headphones with the iPhone.
 6. **nplay on the phone, receiving only**: the discography, small covers and a
    few albums. *Built 2027-01-02 for Android, not released.* It is nplay itself,
    with a layout for a narrow screen and Android's own player behind it. The
@@ -356,8 +434,8 @@ built, for Android.
 8. **Without copying by hand**: a Phone window in nplay on the computer, over the
    cable and the home network. *Built 2027-01-02, nplay 0.18.0 to 0.21.0; the phone
    app is not released.* See above.
-9. **iOS.** Not planned yet. It is built on the Mac, and needs another player behind
-   it. The cable won't serve there, but the Wi-Fi way should.
+9. **nplay on an iPhone.** *Proposed 2027-01-03, nothing built but the playback
+   test.* See above.
 
 ## Two discographies, and who can read them
 
